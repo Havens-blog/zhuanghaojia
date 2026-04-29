@@ -1,0 +1,48 @@
+"""FastAPI application entry point."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import get_settings
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(title=settings.app_name, debug=settings.debug)
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
+
+    from app.auth.router import router as auth_router
+    from app.quote.router import router as quote_router
+    from app.render.router import router as render_router
+    from app.material.router import router as material_router
+    from app.case.router import router as case_router
+    from app.project.router import router as project_router
+    from app.contract.router import router as contract_router
+    from app.enterprise.router import router as enterprise_router
+    from app.payment.router import router as payment_router
+
+    app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
+    app.include_router(render_router, prefix="/api/render", tags=["render"])
+    app.include_router(quote_router, prefix="/api/quotes", tags=["quotes"])
+    app.include_router(contract_router, prefix="/api/contracts", tags=["contracts"])
+    app.include_router(material_router, prefix="/api/materials", tags=["materials"])
+    app.include_router(case_router, prefix="/api/cases", tags=["cases"])
+    app.include_router(project_router, prefix="/api/projects", tags=["projects"])
+    app.include_router(enterprise_router, prefix="/api/enterprises", tags=["enterprises"])
+    app.include_router(payment_router, prefix="/api/payments", tags=["payments"])
+
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
+
+    return app
+
+
+app = create_app()

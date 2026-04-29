@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>装好家 v3.0 - 装修AI防坑助手 原型图</title>
+<link rel="stylesheet" href="styles-v3.css">
+</head>
+<body>
+<div class="page-title">
+  <h1>装好家 v3.0 - 装修AI防坑助手</h1>
+  <p>基于审视报告修正 · 工具优先 · C端会员变现 · 15页原型</p>
+</div>
+
+<div class="phones-container">
+
+<!-- ============================================================
+     PAGE 1: 首页（大改：工具优先、正向文案、Pro引导）
+     ============================================================ -->
+<div>
+<div class="phone-label">1. 首页 — 工具优先</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+
+<div class="app-header">
+  <div class="app-logo"><span class="logo-icon">&#127968;</span><span class="logo-text">装好家</span></div>
+  <div class="header-actions"><span class="header-icon">&#128276;</span></div>
+</div>
+
+<!-- 核心工具入口（首屏焦点） -->
+<div class="hero-tools">
+  <div class="hero-search">
+    <div class="hero-search-icon">&#128196;</div>
+    <div class="hero-search-text">
+      <span class="hst-title">上传报价单，AI帮你审</span>
+      <span class="hst-sub">识别增项陷阱 · 标注不合理收费 · 一键生成谈判要点</span>
+    </div>
+  </div>
+  <div class="hero-tool-row">
+    <div class="hero-tool-btn">
+      <span class="htb-icon blue">&#128247;</span>
+      <span class="htb-label">施工验收</span>
+    </div>
+    <div class="hero-tool-btn">
+      <span class="htb-icon green">&#128176;</span>
+      <span class="htb-label">材料比价</span>
+    </div>
+    <div class="hero-tool-btn">
+      <span class="htb-icon purple">&#128207;</span>
+      <span class="htb-label">合同审查</span>
+      <span class="pro-badge-mini">PRO</span>
+    </div>
+    <div class="hero-tool-btn">
+      <span class="htb-icon orange">&#128188;</span>
+      <span class="htb-label">装企查询</span>
+    </div>
+  </div>
+</div>
+
+<!-- 正向Banner -->
+<div class="positive-banner">
+  <div class="pb-icon">&#127881;</div>
+  <div class="pb-text">
+    <strong>已有 12,580 位业主通过审核节省了预算</strong>
+    <span>平均每户节省 ¥18,600</span>
+  </div>
+</div>
+
+<!-- AI工具 -->
+<div class="section-header">
+  <h2>AI 智能工具</h2>
+  <span class="see-all">全部 &#8250;</span>
+</div>
+<div class="ai-tools">
+  <div class="ai-tool-card">
+    <div class="tool-icon red">&#128196;</div>
+    <h3>报价单审核</h3>
+    <p>AI识别增项陷阱<br>标注不合理收费</p>
+  </div>
+  <div class="ai-tool-card">
+    <div class="tool-icon blue">&#128247;</div>
+    <h3>施工AI验收</h3>
+    <p>拍照识别裂缝<br>缝隙过大等问题</p>
+  </div>
+  <div class="ai-tool-card">
+    <div class="tool-icon green">&#128176;</div>
+    <h3>材料比价</h3>
+    <p>同品牌跨渠道<br>实时价格对比</p>
+  </div>
+  <div class="ai-tool-card">
+    <div class="tool-icon purple">&#128207;</div>
+    <h3>合同审查</h3>
+    <p>标注霸王条款<br>和缺失保障</p>
+    <span class="pro-tag">PRO</span>
+  </div>
+</div>
+
+<!-- 本地行情 -->
+<div class="section-header">
+  <h2>本地装修行情</h2>
+  <span class="see-all">查看详情 &#8250;</span>
+</div>
+<div class="price-insight">
+  <div class="pi-header">
+    <h3>&#128205; 北京 · 朝阳区</h3>
+    <span class="pi-badge">实时数据</span>
+  </div>
+  <div class="pi-data-source">基于 2,847 份真实报价单聚合 · 更新于2026年4月</div>
+  <div class="price-row">
+    <span class="pr-label">半包均价</span>
+    <div><div class="pr-value">680 元/㎡</div><div class="pr-range">区间 520-850</div></div>
+  </div>
+  <div class="price-row">
+    <span class="pr-label">全包均价</span>
+    <div><div class="pr-value">1,280 元/㎡</div><div class="pr-range">区间 980-1,600</div></div>
+  </div>
+  <div class="price-row">
+    <span class="pr-label">水电改造</span>
+    <div><div class="pr-value">120 元/m</div><div class="pr-range">区间 80-160</div></div>
+  </div>
+</div>
+
+<!-- 案例 -->
+<div class="section-header">
+  <h2>真实案例 · 真实花费</h2>
+  <span class="see-all">查看全部 &#8250;</span>
+</div>
+<div class="case-scroll">
+  <div class="case-card">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#f8e8e0,#e8d5c4);">&#127968;</div>
+    <div class="case-info">
+      <div class="case-style-badge">现代简约</div>
+      <div class="case-title">朝阳区 90㎡ 三居室</div>
+      <div class="case-meta"><span class="case-rating">&#11088; 4.92</span><span>128条评价</span></div>
+      <div class="case-price">12.8万 <span>全包</span> <span class="verified-tag">&#10003;已验证</span></div>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#e8f0e4,#d4e4cc);">&#127795;</div>
+    <div class="case-info">
+      <div class="case-style-badge">日式原木</div>
+      <div class="case-title">海淀区 75㎡ 二居室</div>
+      <div class="case-meta"><span class="case-rating">&#11088; 4.87</span><span>96条评价</span></div>
+      <div class="case-price">9.6万 <span>全包</span> <span class="verified-tag">&#10003;已验证</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Pro引导条 -->
+<div class="pro-upgrade-bar">
+  <span class="pub-text">升级 <strong>Pro</strong>，解锁无限审核 + 详细报告</span>
+  <span class="pub-btn">¥299/年</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item active"><span class="tab-icon">&#127968;</span><span>首页</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 2: AI报价审核 - 上传（小改：加Pro标识）
+     ============================================================ -->
+<div>
+<div class="phone-label">2. AI报价审核 · 上传</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>AI报价审核</h1>
+</div>
+<div class="page-desc"><p>上传装修公司报价单，AI自动识别不合理项、漏项和高价项</p></div>
+
+<div class="upload-area">
+  <div class="upload-icon">&#128247;</div>
+  <h3>拍照上传报价单</h3>
+  <p>支持 PDF / 图片 / Excel 格式</p>
+  <div class="upload-btn">点击上传</div>
+</div>
+
+<div class="or-divider"><span class="or-line"></span><span class="or-text">或者</span><span class="or-line"></span></div>
+
+<div class="manual-entry">
+  <div class="manual-item">
+    <div class="manual-icon">&#128221;</div>
+    <div class="manual-text"><h4>手动输入项目</h4><p>逐项输入报价明细</p></div>
+    <span class="manual-arrow">&#8250;</span>
+  </div>
+  <div class="manual-item">
+    <div class="manual-icon">&#128190;</div>
+    <div class="manual-text"><h4>历史报价单</h4><p>从已保存的报价单中选择</p></div>
+    <span class="manual-arrow">&#8250;</span>
+  </div>
+</div>
+
+<div class="tips-card">
+  <div class="tips-title">&#128161; 审核小贴士</div>
+  <ul class="tips-list">
+    <li>尽量上传完整报价单，AI识别更准确</li>
+    <li>包含材料品牌、型号、单价、数量、人工费</li>
+    <li>水电改造等隐蔽工程建议单独拍照上传</li>
+  </ul>
+</div>
+
+<div class="section-header"><h2>最近审核</h2></div>
+<div class="recent-item">
+  <div class="recent-badge warn">风险</div>
+  <div class="recent-info"><div class="recent-title">李工长报价单</div><div class="recent-meta">3天前 · 发现4个问题</div></div>
+  <span class="manual-arrow">&#8250;</span>
+</div>
+<div class="recent-item">
+  <div class="recent-badge ok">正常</div>
+  <div class="recent-info"><div class="recent-title">张师傅水电报价</div><div class="recent-meta">1周前 · 整体合理</div></div>
+  <span class="manual-arrow">&#8250;</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 3: AI报价审核 - 分析中（新增：loading状态）
+     ============================================================ -->
+<div>
+<div class="phone-label">3. AI报价审核 · 分析中（loading）</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>AI报价审核</h1>
+</div>
+
+<div class="loading-card">
+  <div class="loading-spinner"></div>
+  <h3>AI 正在分析你的报价单</h3>
+  <p>预计需要 15-30 秒</p>
+</div>
+
+<div class="analyze-progress">
+  <div class="ap-item done">
+    <span class="ap-icon">&#10003;</span>
+    <span class="ap-text">识别报价单文字内容</span>
+  </div>
+  <div class="ap-item done">
+    <span class="ap-icon">&#10003;</span>
+    <span class="ap-text">提取材料和人工单价</span>
+  </div>
+  <div class="ap-item active">
+    <span class="ap-icon loading-dot"></span>
+    <span class="ap-text">对比本地市场价格数据</span>
+  </div>
+  <div class="ap-item">
+    <span class="ap-icon pending-dot"></span>
+    <span class="ap-text">检测漏项和隐性增项</span>
+  </div>
+  <div class="ap-item">
+    <span class="ap-icon pending-dot"></span>
+    <span class="ap-text">生成审核报告</span>
+  </div>
+</div>
+
+<div class="loading-tip">
+  <span class="lt-icon">&#128161;</span>
+  <span>审核基于 28,000+ 份历史报价数据训练</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 4: AI报价审核 - 结果（中改：健康度、行动按钮、Pro引导）
+     ============================================================ -->
+<div>
+<div class="phone-label">4. AI报价审核 · 结果</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>审核结果</h1>
+  <span class="header-share">&#8599;</span>
+</div>
+
+<!-- 健康度评分（改用友好色彩） -->
+<div class="report-card">
+  <div class="report-score score-warn">
+    <div class="score-ring">
+      <span class="score-num warn-color">62</span>
+      <span class="score-unit">/100</span>
+    </div>
+    <div class="score-label">报价健康度 · 建议优化</div>
+    <div class="score-summary">
+      报价总额 <strong>&#165;158,000</strong> · 建议预算 <strong>&#165;132,000</strong><br>
+      <span class="save-hint">优化后可节省约 &#165;26,000</span>
+    </div>
+  </div>
+</div>
+
+<!-- Risk Items -->
+<div class="section-header"><h2>&#9888; 发现 5 个问题</h2></div>
+<div class="report-card">
+  <div class="report-items">
+    <div class="report-item">
+      <div class="ri-icon danger">&#9888;</div>
+      <div class="ri-text">
+        <h4>水电改造单价偏高</h4>
+        <p>报价 160元/m，市场均价 80-120元/m</p>
+        <span class="ri-tag danger">溢价 33%</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon danger">&#9888;</div>
+      <div class="ri-text">
+        <h4>瓷砖铺贴人工费翻倍</h4>
+        <p>报价 85元/㎡，市场均价 40-55元/㎡</p>
+        <span class="ri-tag danger">溢价 55%</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon warn">&#9888;</div>
+      <div class="ri-text">
+        <h4>防水工程漏项</h4>
+        <p>报价单未包含卫生间防水涂刷项目</p>
+        <span class="ri-tag warn">漏项</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon warn">&#9888;</div>
+      <div class="ri-text">
+        <h4>垃圾清运费未标注</h4>
+        <p>装修垃圾清运费未在报价中体现</p>
+        <span class="ri-tag warn">漏项</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon ok">&#10003;</div>
+      <div class="ri-text">
+        <h4>乳胶漆项目合理</h4>
+        <p>立邦净味全效 35元/㎡，价格合理</p>
+        <span class="ri-tag ok">正常</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pro详细分析引导 -->
+<div class="pro-card-inline">
+  <span class="pci-badge">PRO</span>
+  <span class="pci-text">查看详细对比分析和谈判要点</span>
+  <span class="pci-arrow">&#8250;</span>
+</div>
+
+<!-- Action Buttons -->
+<div class="action-row three-col">
+  <button class="btn-secondary-sm">分享到群</button>
+  <button class="btn-secondary-sm">谈判要点</button>
+  <button class="btn-secondary-sm">对比报价</button>
+</div>
+
+<button class="btn-primary">导出审核报告</button>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 5: AI报价审核 - 多份对比（新增）
+     ============================================================ -->
+<div>
+<div class="phone-label">5. AI报价审核 · 多份对比</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>多份报价对比</h1>
+</div>
+
+<div class="compare-summary">
+  <div class="cs-badge best">推荐</div>
+  <p class="cs-text">张工长报价整体最优，比最贵方案省 <strong>&#165;23,400</strong></p>
+</div>
+
+<div class="compare-table">
+  <div class="ct-header">
+    <div class="ct-col label-col"></div>
+    <div class="ct-col best-col"><span class="ct-badge best">张工长</span><span>&#165;134,600</span></div>
+    <div class="ct-col"><span class="ct-badge">李工长</span><span>&#165;158,000</span></div>
+    <div class="ct-col"><span class="ct-badge">市场基准</span><span>&#165;132,000</span></div>
+  </div>
+
+  <div class="ct-row">
+    <div class="ct-label">水电改造</div>
+    <div class="ct-val best-val">&#165;10,200<br><span class="ct-ok">合理</span></div>
+    <div class="ct-val"><span class="ct-warn">&#165;18,500</span><br>溢价81%</div>
+    <div class="ct-val">&#165;10,800<br><span class="ct-ref">均价</span></div>
+  </div>
+  <div class="ct-row">
+    <div class="ct-label">瓷砖铺贴</div>
+    <div class="ct-val best-val">&#165;12,000<br><span class="ct-ok">合理</span></div>
+    <div class="ct-val"><span class="ct-warn">&#165;19,000</span><br>溢价58%</div>
+    <div class="ct-val">&#165;12,100<br><span class="ct-ref">均价</span></div>
+  </div>
+  <div class="ct-row">
+    <div class="ct-label">墙面工程</div>
+    <div class="ct-val">&#165;14,500<br><span class="ct-ok">合理</span></div>
+    <div class="ct-val">&#165;12,800<br><span class="ct-ok">合理</span></div>
+    <div class="ct-val">&#165;13,500<br><span class="ct-ref">均价</span></div>
+  </div>
+  <div class="ct-row">
+    <div class="ct-label">防水工程</div>
+    <div class="ct-val best-val">&#165;3,800<br><span class="ct-ok">含</span></div>
+    <div class="ct-val"><span class="ct-miss">未包含</span><br>漏项</div>
+    <div class="ct-val">&#165;3,600<br><span class="ct-ref">均价</span></div>
+  </div>
+  <div class="ct-row">
+    <div class="ct-label">全屋定制</div>
+    <div class="ct-val best-val">&#165;58,000<br><span class="ct-ok">合理</span></div>
+    <div class="ct-val">&#165;62,000<br>溢价7%</div>
+    <div class="ct-val">&#165;56,000<br><span class="ct-ref">均价</span></div>
+  </div>
+
+  <div class="ct-row total-row">
+    <div class="ct-label">总计</div>
+    <div class="ct-val best-val"><strong>&#165;134,600</strong></div>
+    <div class="ct-val"><strong>&#165;158,000</strong></div>
+    <div class="ct-val"><strong>&#165;132,000</strong></div>
+  </div>
+</div>
+
+<button class="btn-primary">导出对比报告</button>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 6: 合同审核 - 上传（新增）
+     ============================================================ -->
+<div>
+<div class="phone-label">6. 合同审查 · 上传</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>合同审查</h1>
+  <span class="pro-badge-header">PRO</span>
+</div>
+
+<div class="page-desc"><p>上传装修合同，AI自动标注霸王条款、缺失保障和风险点</p></div>
+
+<div class="upload-area">
+  <div class="upload-icon">&#128196;</div>
+  <h3>上传装修合同</h3>
+  <p>支持 PDF / 拍照 / 图片格式</p>
+  <div class="upload-btn">点击上传</div>
+</div>
+
+<div class="section-header"><h2>AI审查维度</h2></div>
+<div class="review-dimensions">
+  <div class="rd-item">
+    <span class="rd-icon">&#9888;</span>
+    <div class="rd-text"><h4>霸王条款识别</h4><p>单方面免责、违约金不对等等</p></div>
+  </div>
+  <div class="rd-item">
+    <span class="rd-icon">&#128274;</span>
+    <div class="rd-text"><h4>缺失保障标注</h4><p>质保期限、售后责任、材料标准等</p></div>
+  </div>
+  <div class="rd-item">
+    <span class="rd-icon">&#128176;</span>
+    <div class="rd-text"><h4>付款节点审查</h4><p>预付款比例、尾款留存等</p></div>
+  </div>
+  <div class="rd-item">
+    <span class="rd-icon">&#128196;</span>
+    <div class="rd-text"><h4>材料约定核实</h4><p>品牌型号是否明确、是否含"或同等档次"陷阱</p></div>
+  </div>
+</div>
+
+<div class="pro-card-inline">
+  <span class="pci-badge">PRO</span>
+  <span class="pci-text">合同审查为Pro会员功能，免费版可查看1条示例</span>
+  <span class="pci-arrow">&#8250;</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 7: 合同审核 - 结果（新增）
+     ============================================================ -->
+<div>
+<div class="phone-label">7. 合同审查 · 结果</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>审查结果</h1>
+</div>
+
+<div class="report-card">
+  <div class="report-score score-bad">
+    <div class="score-ring">
+      <span class="score-num bad-color">38</span>
+      <span class="score-unit">/100</span>
+    </div>
+    <div class="score-label">合同安全度 · 风险较高</div>
+    <div class="score-summary">发现 <strong>3条霸王条款</strong> · <strong>2项保障缺失</strong> · 建议修改后再签</div>
+  </div>
+</div>
+
+<div class="section-header"><h2>&#9888; 风险条款</h2></div>
+<div class="report-card">
+  <div class="report-items">
+    <div class="report-item">
+      <div class="ri-icon danger">&#9888;</div>
+      <div class="ri-text">
+        <h4>预付款比例过高</h4>
+        <p>合同约定开工前支付60%，行业标准建议不超过30%</p>
+        <span class="ri-tag danger">霸王条款</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon danger">&#9888;</div>
+      <div class="ri-text">
+        <h4>材料替换无约定</h4>
+        <p>"或同等档次材料"表述模糊，施工方可随意替换</p>
+        <span class="ri-tag danger">风险条款</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon danger">&#9888;</div>
+      <div class="ri-text">
+        <h4>单方免责条款</h4>
+        <p>"因不可抗力导致的延期不承担责任"范围过宽</p>
+        <span class="ri-tag danger">霸王条款</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon warn">&#9888;</div>
+      <div class="ri-text">
+        <h4>质保期低于法定标准</h4>
+        <p>合同约定质保1年，法定最低保修期为2年</p>
+        <span class="ri-tag warn">保障缺失</span>
+      </div>
+    </div>
+    <div class="report-item">
+      <div class="ri-icon warn">&#9888;</div>
+      <div class="ri-text">
+        <h4>验收标准未约定</h4>
+        <p>合同未明确竣工验收的具体标准和流程</p>
+        <span class="ri-tag warn">保障缺失</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="action-row">
+  <button class="btn-secondary">分享给律师</button>
+  <button class="btn-primary-sm">生成修改建议</button>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 8: 材料比价（小改）
+     ============================================================ -->
+<div>
+<div class="phone-label">8. 材料比价 · 跨渠道比价</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>材料比价</h1>
+</div>
+
+<div class="material-search">
+  <div class="material-search-bar">
+    <span class="ms-icon">&#128269;</span>
+    <span class="ms-text">搜索材料品牌、型号...</span>
+  </div>
+  <div class="scan-btn">&#128247; 扫码</div>
+</div>
+
+<div class="section-header"><h2>热门比价</h2><span class="see-all">更多 &#8250;</span></div>
+
+<div class="material-card">
+  <div class="mc-header">
+    <div class="mc-brand">马可波罗瓷砖</div>
+    <span class="mc-model">CZ8080 抛釉砖 800x800</span>
+  </div>
+  <div class="mc-prices">
+    <div class="mc-price-item best">
+      <div class="mc-channel">京东自营</div>
+      <div class="mc-amount">&#165;58/片</div>
+      <span class="mc-tag">最低价</span>
+    </div>
+    <div class="mc-price-item">
+      <div class="mc-channel">红星美凯龙</div>
+      <div class="mc-amount">&#165;72/片</div>
+      <span class="mc-diff">+24%</span>
+    </div>
+    <div class="mc-price-item">
+      <div class="mc-channel">装修公司报价</div>
+      <div class="mc-amount">&#165;85/片</div>
+      <span class="mc-diff danger">+47%</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <div class="mc-save"><span class="save-icon">&#128176;</span>90㎡可省 <strong>&#165;4,860</strong></div>
+    <div class="mc-buy-btn">去购买 &#8250;</div>
+  </div>
+</div>
+
+<div class="material-card">
+  <div class="mc-header">
+    <div class="mc-brand">立邦乳胶漆</div>
+    <span class="mc-model">净味全效 5合1 18L</span>
+  </div>
+  <div class="mc-prices">
+    <div class="mc-price-item best">
+      <div class="mc-channel">京东自营</div>
+      <div class="mc-amount">&#165;498/桶</div>
+      <span class="mc-tag">最低价</span>
+    </div>
+    <div class="mc-price-item">
+      <div class="mc-channel">天猫旗舰店</div>
+      <div class="mc-amount">&#165;538/桶</div>
+      <span class="mc-diff">+8%</span>
+    </div>
+    <div class="mc-price-item">
+      <div class="mc-channel">建材市场</div>
+      <div class="mc-amount">&#165;520/桶</div>
+      <span class="mc-diff">+4%</span>
+    </div>
+  </div>
+  <div class="mc-actions">
+    <div class="mc-save"><span class="save-icon">&#128176;</span>全屋可省 <strong>&#165;160</strong></div>
+    <div class="mc-buy-btn">去购买 &#8250;</div>
+  </div>
+</div>
+
+<div class="data-source-hint">&#128205; 价格采集于 2026年4月28日 · 京东/天猫公开数据</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item"><span class="tab-icon">&#127968;</span><span>首页</span></div>
+  <div class="tab-item active"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 9: 施工进度（中改：付款节点、装企入口）
+     ============================================================ -->
+<div>
+<div class="phone-label">9. 施工进度 · 节点跟踪</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>施工进度</h1>
+  <span class="header-notify">&#128276;</span>
+</div>
+
+<div class="project-card">
+  <div class="project-header">
+    <div class="project-title">
+      <h3>朝阳区 90㎡ 三居室改造</h3>
+      <span class="progress-badge ongoing">施工中</span>
+    </div>
+    <div class="project-meta">
+      <span>第28天 / 预计60天</span>
+      <span>项目经理：王工长</span>
+    </div>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:47%;"></div></div>
+  <div class="progress-stats"><span>进度 <strong>47%</strong></span><span>预计完工 6月15日</span></div>
+</div>
+
+<!-- 付款节点提醒（新增） -->
+<div class="payment-alert">
+  <div class="pa-icon">&#128176;</div>
+  <div class="pa-text">
+    <strong>付款提醒</strong>
+    <p>泥瓦工程验收通过后支付第三期款 &#165;25,600（占比20%）</p>
+  </div>
+  <span class="pa-arrow">&#8250;</span>
+</div>
+
+<!-- 装企健康度快查（新增） -->
+<div class="health-quick">
+  <div class="hq-left">
+    <span class="hq-icon">&#128994;</span>
+    <span class="hq-text">施工方"王工长团队"经营正常</span>
+  </div>
+  <span class="hq-link">详情 &#8250;</span>
+</div>
+
+<div class="section-header"><h2>施工节点</h2></div>
+<div class="progress-card">
+  <div class="progress-steps">
+    <div class="step-item"><div class="step-line"><div class="step-dot done"></div><div class="step-connector done"></div></div><div class="step-content done"><h4>拆除工程</h4><p>3月18日 - 3月22日 · 已完成</p></div></div>
+    <div class="step-item"><div class="step-line"><div class="step-dot done"></div><div class="step-connector done"></div></div><div class="step-content done"><h4>水电改造</h4><p>3月23日 - 4月2日 · 已验收</p><div class="step-badge">验收 4.8/5</div></div></div>
+    <div class="step-item"><div class="step-line"><div class="step-dot done"></div><div class="step-connector done"></div></div><div class="step-content done"><h4>防水工程</h4><p>4月3日 - 4月6日 · 合格</p></div></div>
+    <div class="step-item"><div class="step-line"><div class="step-dot active"></div><div class="step-connector"></div></div><div class="step-content active"><h4>泥瓦工程</h4><p>4月7日 - 4月20日 · 进行中</p><div class="step-action"><span class="step-alert">&#128247; 今日需验收厨卫贴砖</span></div></div></div>
+    <div class="step-item"><div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div><div class="step-content"><h4>木工工程</h4><p>预计 4月21日 - 4月30日</p></div></div>
+    <div class="step-item"><div class="step-line"><div class="step-dot"></div></div><div class="step-content"><h4>油漆+安装收尾</h4><p>预计 5月1日 - 6月15日</p></div></div>
+  </div>
+</div>
+
+<div class="quick-inspect">
+  <div class="qi-card">
+    <div class="qi-icon">&#129302;</div>
+    <div class="qi-text"><h4>AI快速验收</h4><p>拍照上传，即时获取质量评估</p></div>
+    <span class="qi-arrow">&#8250;</span>
+  </div>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item"><span class="tab-icon">&#127968;</span><span>首页</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item active"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 10: AI施工验收（中改：删空鼓，改自查指引）
+     ============================================================ -->
+<div>
+<div class="phone-label">10. AI施工验收 · 拍照质检</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>AI施工验收</h1>
+</div>
+
+<div class="inspect-node">
+  <span class="node-badge">当前验收节点</span>
+  <h3>泥瓦工程 · 厨卫贴砖</h3>
+  <p>请按照以下项目逐一拍照验收</p>
+</div>
+
+<div class="checklist">
+  <div class="check-item checked">
+    <div class="check-icon">&#10003;</div>
+    <div class="check-text"><h4>瓷砖平整度</h4><p>已通过 · 2m靠尺偏差＜2mm</p></div>
+    <span class="check-status pass">合格</span>
+  </div>
+  <div class="check-item checked">
+    <div class="check-icon">&#10003;</div>
+    <div class="check-text"><h4>缝隙均匀度</h4><p>已通过 · 缝宽均匀一致</p></div>
+    <span class="check-status pass">合格</span>
+  </div>
+  <div class="check-item alert-item">
+    <div class="check-icon alert">&#9888;</div>
+    <div class="check-text"><h4>表面裂缝检测</h4><p>发现1处微裂纹（厨房墙砖转角）</p></div>
+    <span class="check-status fail">需关注</span>
+  </div>
+  <div class="check-item pending">
+    <div class="check-icon">&#9675;</div>
+    <div class="check-text"><h4>防水涂刷均匀度</h4><p>等待拍照检测</p></div>
+    <span class="check-status pending-st">待检</span>
+  </div>
+  <div class="check-item pending">
+    <div class="check-icon">&#9675;</div>
+    <div class="check-text"><h4>地漏坡度方向</h4><p>等待拍照检测</p></div>
+    <span class="check-status pending-st">待检</span>
+  </div>
+</div>
+
+<!-- 空鼓改为自查指引（替代原AI空鼓检测） -->
+<div class="selfcheck-card">
+  <div class="sc-header">
+    <span class="sc-icon">&#128296;</span>
+    <h4>空鼓自查指引</h4>
+    <span class="sc-tag">需人工</span>
+  </div>
+  <div class="sc-body">
+    <p>空鼓无法通过照片检测，请按以下步骤自查：</p>
+    <ol class="sc-steps">
+      <li>用空鼓锤（或金属勺子）轻敲瓷砖表面</li>
+      <li>声音清脆 = 粘贴牢固；声音沉闷 = 可能空鼓</li>
+      <li>标记空鼓位置，记录自查结果</li>
+    </ol>
+    <button class="btn-record">记录自查结果</button>
+  </div>
+</div>
+
+<!-- 专业验房入口 -->
+<div class="pro-service-card">
+  <div class="psc-left">
+    <span class="psc-icon">&#128119;</span>
+    <div class="psc-text"><h4>专业验房服务</h4><p>持证验房师上门 · 含空鼓检测</p></div>
+  </div>
+  <span class="psc-price">&#165;299/次</span>
+</div>
+
+<div class="action-row">
+  <button class="btn-secondary">生成整改单</button>
+  <button class="btn-primary-sm">&#128247; 继续检测</button>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 11: 全屋定制×家电适配（中改：购买入口、通知厂商、Pro标识）
+     ============================================================ -->
+<div>
+<div class="phone-label">11. 全屋定制 × 家电适配</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>家电适配检测</h1>
+</div>
+
+<div class="page-desc"><p>定制柜体与家电尺寸智能匹配，杜绝返工</p></div>
+
+<div class="match-card">
+  <div class="match-score">
+    <div class="match-ring"><span class="match-num">3</span><span class="match-label">/5 匹配</span></div>
+    <div class="match-summary">
+      <span class="match-warn">&#9888; 2处尺寸冲突</span>
+      <p>需要调整定制方案或更换家电型号</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-header"><h2>适配检测结果</h2></div>
+<div class="match-list">
+  <div class="match-item ok">
+    <div class="match-icon">&#10003;</div>
+    <div class="match-info"><h4>冰箱 → 厨房高柜</h4><p>预留 650x700x1800mm · 西门子 KG86NAI</p><span class="match-dim">尺寸匹配 · 侧边留缝 5mm</span></div>
+  </div>
+  <div class="match-item fail">
+    <div class="match-icon">&#10007;</div>
+    <div class="match-info"><h4>洗碗机 → 水槽柜</h4><p class="fail-text">预留 580mm · 美的 RX600 需 600mm</p><span class="match-dim fail">&#9888; 宽度不足 20mm</span></div>
+  </div>
+  <div class="match-item ok">
+    <div class="match-icon">&#10003;</div>
+    <div class="match-info"><h4>蒸烤箱 → 中岛柜</h4><p>预留 600x560mm · 方太 ZK-E8</p><span class="match-dim">尺寸匹配</span></div>
+  </div>
+  <div class="match-item fail">
+    <div class="match-icon">&#10007;</div>
+    <div class="match-info"><h4>洗衣机 → 阳台柜</h4><p class="fail-text">预留深度 550mm · 海尔 EG100 需 610mm</p><span class="match-dim fail">&#9888; 深度不足 60mm</span></div>
+  </div>
+  <div class="match-item ok">
+    <div class="match-icon">&#10003;</div>
+    <div class="match-info"><h4>烘干机 → 阳台柜</h4><p>叠放于洗衣机上方 · 小天鹅 TH100</p><span class="match-dim">尺寸匹配</span></div>
+  </div>
+</div>
+
+<!-- AI替换推荐（增加购买入口） -->
+<div class="reco-card">
+  <div class="reco-title">&#129302; AI替换推荐</div>
+  <div class="reco-item">
+    <div class="reco-info">
+      <h4>海尔 EG100MATE5S</h4>
+      <p>深度 540mm · 可完美适配阳台柜</p>
+    </div>
+    <div class="reco-actions">
+      <span class="reco-price">&#165;3,299</span>
+      <span class="reco-buy">去购买 &#8250;</span>
+    </div>
+  </div>
+</div>
+
+<!-- 通知定制厂商（新增） -->
+<div class="notify-card">
+  <span class="nc-icon">&#128228;</span>
+  <div class="nc-text">
+    <strong>通知定制厂商调整尺寸</strong>
+    <p>生成调整说明，发送给你的定制厂商</p>
+  </div>
+  <span class="nc-arrow">&#8250;</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item"><span class="tab-icon">&#127968;</span><span>首页</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item active"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 12: 案例详情（小改：验证标识、Pro引导）
+     ============================================================ -->
+<div>
+<div class="phone-label">12. 案例详情 · 真实花费</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>案例详情</h1>
+  <span class="header-share">&#8599;</span>
+</div>
+
+<div class="case-hero">
+  <div class="case-hero-img">
+    <div class="case-hero-gradient"></div>
+    <div class="case-hero-info">
+      <span class="case-hero-badge">现代简约</span>
+      <h2>朝阳区 90㎡ 三居室改造</h2>
+    </div>
+  </div>
+</div>
+
+<div class="author-row">
+  <div class="author-avatar">林</div>
+  <div class="author-info"><h4>林女士</h4><p>朝阳区望京 · 2025年12月完工</p></div>
+  <div class="author-rating">&#11088; 4.92</div>
+</div>
+
+<div class="case-stats">
+  <div class="cs-item"><span class="cs-num">90㎡</span><span class="cs-label">建筑面积</span></div>
+  <div class="cs-item"><span class="cs-num">12.8万</span><span class="cs-label">全包总价</span></div>
+  <div class="cs-item"><span class="cs-num">1,422</span><span class="cs-label">元/㎡</span></div>
+  <div class="cs-item"><span class="cs-num">58天</span><span class="cs-label">施工工期</span></div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section-header"><h2>真实花费明细</h2></div>
+<div class="cost-list">
+  <div class="cost-item"><div class="cost-name">水电改造</div><div class="cost-bar-wrap"><div class="cost-bar" style="width:18%;"></div></div><div class="cost-amount">&#165;18,500</div></div>
+  <div class="cost-item"><div class="cost-name">瓷砖地板</div><div class="cost-bar-wrap"><div class="cost-bar" style="width:22%;"></div></div><div class="cost-amount">&#165;22,000</div></div>
+  <div class="cost-item"><div class="cost-name">全屋定制</div><div class="cost-bar-wrap"><div class="cost-bar" style="width:25%;"></div></div><div class="cost-amount">&#165;28,000</div></div>
+  <div class="cost-item"><div class="cost-name">墙面工程</div><div class="cost-bar-wrap"><div class="cost-bar" style="width:12%;"></div></div><div class="cost-amount">&#165;12,500</div></div>
+  <div class="cost-item"><div class="cost-name">厨卫洁具</div><div class="cost-bar-wrap"><div class="cost-bar" style="width:15%;"></div></div><div class="cost-amount">&#165;15,000</div></div>
+  <div class="cost-item"><div class="cost-name">灯具五金</div><div class="cost-bar-wrap"><div class="cost-bar" style="width:8%;"></div></div><div class="cost-amount">&#165;8,000</div></div>
+</div>
+
+<div class="data-source-hint">&#10003; 花费数据已由业主提供合同/转账截图验证 · 样本量 1份</div>
+
+<div class="section-header"><h2>同户型案例</h2><span class="see-all">更多 &#8250;</span></div>
+<div class="case-scroll">
+  <div class="case-card mini">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#e8e4f0,#d4c8e0);">&#127968;</div>
+    <div class="case-info"><div class="case-style-badge">轻奢</div><div class="case-title">望京 89㎡ 三居室</div><div class="case-price">15.2万</div></div>
+  </div>
+  <div class="case-card mini">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#e4eef0,#c8dde0);">&#127968;</div>
+    <div class="case-info"><div class="case-style-badge">北欧</div><div class="case-title">酒仙桥 92㎡ 三居室</div><div class="case-price">11.5万</div></div>
+  </div>
+</div>
+
+<div class="pro-card-inline">
+  <span class="pci-badge">PRO</span>
+  <span class="pci-text">查看所有同户型案例的完整花费明细</span>
+  <span class="pci-arrow">&#8250;</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 13: 装修预算管理（新增）
+     ============================================================ -->
+<div>
+<div class="phone-label">13. 装修预算管理</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>预算管理</h1>
+</div>
+
+<div class="budget-overview">
+  <div class="bo-ring">
+    <svg width="100" height="100" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#ebebeb" stroke-width="8"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="#ff385c" stroke-width="8" stroke-dasharray="176 264" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+    </svg>
+    <div class="bo-center">
+      <span class="bo-percent">62%</span>
+      <span class="bo-label">已使用</span>
+    </div>
+  </div>
+  <div class="bo-nums">
+    <div class="bo-row"><span>总预算</span><strong>&#165;150,000</strong></div>
+    <div class="bo-row"><span>已支出</span><strong class="warn-color">&#165;93,100</strong></div>
+    <div class="bo-row"><span>剩余</span><strong class="green-color">&#165;56,900</strong></div>
+  </div>
+</div>
+
+<!-- 预算超支预警 -->
+<div class="budget-alert">
+  <span class="ba-icon">&#9888;</span>
+  <div class="ba-text"><strong>水电改造超预算 23%</strong><p>实际 &#165;18,500 / 预算 &#165;15,000</p></div>
+</div>
+
+<div class="section-header"><h2>分项预算</h2></div>
+<div class="budget-list">
+  <div class="bl-item over">
+    <div class="bl-name">水电改造</div>
+    <div class="bl-bar-wrap">
+      <div class="bl-bar" style="width:100%;"></div>
+      <div class="bl-marker" style="left:81%;"></div>
+    </div>
+    <div class="bl-nums"><span class="bl-over">18,500 / 15,000</span></div>
+  </div>
+  <div class="bl-item">
+    <div class="bl-name">瓷砖地板</div>
+    <div class="bl-bar-wrap">
+      <div class="bl-bar" style="width:73%;"></div>
+      <div class="bl-marker" style="left:73%;"></div>
+    </div>
+    <div class="bl-nums"><span>16,100 / 22,000</span></div>
+  </div>
+  <div class="bl-item">
+    <div class="bl-name">全屋定制</div>
+    <div class="bl-bar-wrap">
+      <div class="bl-bar" style="width:50%;"></div>
+      <div class="bl-marker" style="left:50%;"></div>
+    </div>
+    <div class="bl-nums"><span>14,000 / 28,000</span></div>
+  </div>
+  <div class="bl-item">
+    <div class="bl-name">墙面工程</div>
+    <div class="bl-bar-wrap">
+      <div class="bl-bar" style="width:60%;"></div>
+      <div class="bl-marker" style="left:60%;"></div>
+    </div>
+    <div class="bl-nums"><span>7,500 / 12,500</span></div>
+  </div>
+  <div class="bl-item">
+    <div class="bl-name">厨卫洁具</div>
+    <div class="bl-bar-wrap">
+      <div class="bl-bar" style="width:33%;"></div>
+      <div class="bl-marker" style="left:33%;"></div>
+    </div>
+    <div class="bl-nums"><span>5,000 / 15,000</span></div>
+  </div>
+</div>
+
+<button class="btn-primary">+ 记录支出</button>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item"><span class="tab-icon">&#127968;</span><span>首页</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item active"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 14: 装企健康度查询（新增）
+     ============================================================ -->
+<div>
+<div class="phone-label">14. 装企健康度查询</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>装企查询</h1>
+</div>
+
+<div class="material-search">
+  <div class="material-search-bar">
+    <span class="ms-icon">&#128269;</span>
+    <span class="ms-text">搜索装修公司名称...</span>
+  </div>
+</div>
+
+<!-- 搜索结果 -->
+<div class="health-card">
+  <div class="hc-header">
+    <div class="hc-logo">王</div>
+    <div class="hc-info">
+      <h3>王工长装修团队</h3>
+      <p>个体工商户 · 北京朝阳区 · 成立3年</p>
+    </div>
+    <span class="hc-status good">&#128994; 正常</span>
+  </div>
+
+  <div class="hc-scores">
+    <div class="hc-score-item">
+      <span class="hcs-num green-color">92</span>
+      <span class="hcs-label">经营健康</span>
+    </div>
+    <div class="hc-score-item">
+      <span class="hcs-num">4.8</span>
+      <span class="hcs-label">业主评价</span>
+    </div>
+    <div class="hc-score-item">
+      <span class="hcs-num">23</span>
+      <span class="hcs-label">完工项目</span>
+    </div>
+    <div class="hc-score-item">
+      <span class="hcs-num green-color">0</span>
+      <span class="hcs-label">法律纠纷</span>
+    </div>
+  </div>
+
+  <div class="hc-detail">
+    <div class="hcd-row">
+      <span class="hcd-label">注册资本</span>
+      <span class="hcd-value">50万元</span>
+    </div>
+    <div class="hcd-row">
+      <span class="hcd-label">经营异常</span>
+      <span class="hcd-value green-color">无记录</span>
+    </div>
+    <div class="hcd-row">
+      <span class="hcd-label">行政处罚</span>
+      <span class="hcd-value green-color">无记录</span>
+    </div>
+    <div class="hcd-row">
+      <span class="hcd-label">数据来源</span>
+      <span class="hcd-value muted">天眼查 · 更新于3天前</span>
+    </div>
+  </div>
+</div>
+
+<!-- 跑路预警案例 -->
+<div class="warning-card">
+  <div class="wc-header">
+    <span class="wc-icon">&#9888;</span>
+    <h4>近期跑路预警</h4>
+  </div>
+  <div class="wc-body">
+    <p>2024年全国超 <strong>105家</strong> 装企破产/跑路，北京某整装平台涉及 <strong>1.8亿元</strong> 预付款损失。</p>
+    <p class="wc-tip">签约前务必查询装企经营状况，预付款不超过30%</p>
+  </div>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE 15: 我的（中改：Pro会员卡片、新菜单、数据贡献）
+     ============================================================ -->
+<div>
+<div class="phone-label">15. 我的 · 会员中心</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn"></div>
+  <h1>我的</h1>
+  <span class="header-setting">&#9881;</span>
+</div>
+
+<div class="profile-header">
+  <div class="avatar">林</div>
+  <h2>林女士</h2>
+  <p>朝阳区望京 · 正在装修中</p>
+</div>
+
+<!-- Pro会员卡片 -->
+<div class="pro-card">
+  <div class="proc-left">
+    <span class="proc-crown">&#128081;</span>
+    <div class="proc-text">
+      <strong>升级 Pro 会员</strong>
+      <span>无限审核 · 详细报告 · 合同审查</span>
+    </div>
+  </div>
+  <span class="proc-btn">¥299/年</span>
+</div>
+
+<div class="profile-stats">
+  <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">报价审核</span></div>
+  <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">材料收藏</span></div>
+  <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">案例收藏</span></div>
+</div>
+
+<div class="section-header"><h2>我的装修</h2></div>
+<div class="my-project-card">
+  <div class="mp-status"><span class="mp-badge ongoing">施工中</span><span class="mp-day">第28天</span></div>
+  <h4>朝阳区 90㎡ 三居室改造</h4>
+  <p>现代简约 · 全包 12.8万</p>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:47%;"></div></div>
+  <div class="mp-footer"><span>进度 47%</span><span>查看详情 &#8250;</span></div>
+</div>
+
+<div class="menu-list">
+  <div class="menu-item">
+    <div class="mi-icon">&#128196;</div>
+    <div class="mi-text"><h4>报价审核记录</h4><p>3份报价 · 2份有风险</p></div>
+    <span class="mi-arrow">&#8250;</span>
+  </div>
+  <div class="menu-item">
+    <div class="mi-icon">&#128176;</div>
+    <div class="mi-text"><h4>预算管理</h4><p>已支出 ¥93,100 / 预算 ¥150,000</p></div>
+    <span class="mi-arrow">&#8250;</span>
+  </div>
+  <div class="menu-item">
+    <div class="mi-icon">&#127968;</div>
+    <div class="mi-text"><h4>装企查询</h4><p>查看施工方经营状况</p></div>
+    <span class="mi-arrow">&#8250;</span>
+  </div>
+  <div class="menu-item">
+    <div class="mi-icon">&#127873;</div>
+    <div class="mi-text"><h4>政策补贴</h4><p>以旧换新补贴 · 补贴计算器</p></div>
+    <span class="mi-arrow">&#8250;</span>
+  </div>
+  <div class="menu-item">
+    <div class="mi-icon">&#128202;</div>
+    <div class="mi-text"><h4>我的数据贡献</h4><p>已贡献3份报价数据 · 帮助了128位业主</p></div>
+    <span class="mi-arrow">&#8250;</span>
+  </div>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item"><span class="tab-icon">&#127968;</span><span>首页</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item active"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+</div><!-- phones-container -->
+
+<div class="page-footer">
+  <p>装好家 v3.0 · 工具优先 · C端会员变现 · UGC数据飞轮</p>
+  <p>15页 · 采纳审视报告12/14条 · 拒绝B端平台绑定 · 会员¥299/年</p>
+</div>
+
+</body>
+</html>

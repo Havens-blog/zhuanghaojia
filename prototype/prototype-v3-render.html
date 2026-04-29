@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>装好家 v3.1 - AI效果图生成流程</title>
+<link rel="stylesheet" href="styles-v3-render.css">
+</head>
+<body>
+<div class="page-title">
+  <h1>装好家 v3.1 — AI效果图生成流程</h1>
+  <p>获客漏斗顶部：看案例 → 生成我家效果图 → 预算估算 → 报价审核（完整闭环）</p>
+</div>
+
+<div class="phones-container">
+
+<!-- ============================================================
+     PAGE R1: 首页（重新设计：AI效果图为第一入口）
+     ============================================================ -->
+<div>
+<div class="phone-label">R1. 首页 — AI效果图为第一入口</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+
+<div class="app-header">
+  <div class="app-logo"><span class="logo-icon">&#127968;</span><span class="logo-text">装好家</span></div>
+  <div class="header-actions"><span class="header-icon">&#128276;</span></div>
+</div>
+
+<!-- AI效果图 核心入口 -->
+<div class="hero-render-entry">
+  <div class="hre-top">
+    <span class="hre-badge">&#10024; AI 生成</span>
+    <h2>看看你家装修后长什么样</h2>
+    <p>拍一张房间照片，AI秒出多套风格效果图</p>
+  </div>
+  <div class="hre-inputs">
+    <div class="hre-upload">
+      <span class="hre-camera">&#128247;</span>
+      <span>拍照 / 上传房间照片</span>
+    </div>
+    <div class="hre-go">立即生成 &#8250;</div>
+  </div>
+  <div class="hre-examples">
+    <div class="hre-ex-item">
+      <div class="hre-ex-img" style="background:linear-gradient(135deg,#f8e8e0,#e8d5c4);"></div>
+      <span>改造前</span>
+    </div>
+    <div class="hre-ex-arrow">&#10132;</div>
+    <div class="hre-ex-item">
+      <div class="hre-ex-img" style="background:linear-gradient(135deg,#e8f0e4,#c8dcc0);"></div>
+      <span>现代简约</span>
+    </div>
+    <div class="hre-ex-item">
+      <div class="hre-ex-img" style="background:linear-gradient(135deg,#f0e8d8,#d8ccb0);"></div>
+      <span>日式原木</span>
+    </div>
+    <div class="hre-ex-item">
+      <div class="hre-ex-img" style="background:linear-gradient(135deg,#e8e4f0,#c8bdd8);"></div>
+      <span>轻奢</span>
+    </div>
+  </div>
+</div>
+
+<!-- 正向数据 -->
+<div class="positive-banner">
+  <div class="pb-icon">&#127881;</div>
+  <div class="pb-text">
+    <strong>已有 28,600 位业主生成了自家效果图</strong>
+    <span>平均每位用户节省预算 ¥18,600</span>
+  </div>
+</div>
+
+<!-- 工具入口 -->
+<div class="section-header"><h2>AI 防坑工具</h2></div>
+<div class="quick-tools">
+  <div class="qt-item">
+    <div class="qt-icon red">&#128196;</div>
+    <span>报价审核</span>
+  </div>
+  <div class="qt-item">
+    <div class="qt-icon blue">&#128247;</div>
+    <span>施工验收</span>
+  </div>
+  <div class="qt-item">
+    <div class="qt-icon green">&#128176;</div>
+    <span>材料比价</span>
+  </div>
+  <div class="qt-item">
+    <div class="qt-icon purple">&#128207;</div>
+    <span>合同审查</span>
+    <span class="pro-mini">PRO</span>
+  </div>
+  <div class="qt-item">
+    <div class="qt-icon orange">&#128188;</div>
+    <span>装企查询</span>
+  </div>
+</div>
+
+<!-- 热门案例 -->
+<div class="section-header">
+  <h2>热门案例</h2>
+  <span class="see-all">查看全部 &#8250;</span>
+</div>
+<div class="case-scroll">
+  <div class="case-card">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#f8e8e0,#e8d5c4);">&#127968;</div>
+    <div class="case-info">
+      <div class="case-style-badge">现代简约</div>
+      <div class="case-title">朝阳区 90㎡ 三居室</div>
+      <div class="case-meta"><span class="case-rating">&#11088; 4.92</span><span>128条评价</span></div>
+      <div class="case-price">12.8万 <span>全包</span></div>
+      <div class="case-action">生成我家同款 &#8250;</div>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#e8f0e4,#d4e4cc);">&#127795;</div>
+    <div class="case-info">
+      <div class="case-style-badge">日式原木</div>
+      <div class="case-title">海淀区 75㎡ 二居室</div>
+      <div class="case-meta"><span class="case-rating">&#11088; 4.87</span><span>96条评价</span></div>
+      <div class="case-price">9.6万 <span>全包</span></div>
+      <div class="case-action">生成我家同款 &#8250;</div>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-img-placeholder" style="background:linear-gradient(135deg,#e8e4f0,#d4c8e0);">&#128142;</div>
+    <div class="case-info">
+      <div class="case-style-badge">轻奢</div>
+      <div class="case-title">望京 89㎡ 三居室</div>
+      <div class="case-meta"><span class="case-rating">&#11088; 4.91</span><span>156条评价</span></div>
+      <div class="case-price">15.2万 <span>全包</span></div>
+      <div class="case-action">生成我家同款 &#8250;</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pro引导 -->
+<div class="pro-upgrade-bar">
+  <span class="pub-text">升级 <strong>Pro</strong>，无限生成效果图 + 高清导出</span>
+  <span class="pub-btn">¥299/年</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+<div class="tab-bar">
+  <div class="tab-item active"><span class="tab-icon">&#127912;</span><span>效果图</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128203;</span><span>审核</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128736;</span><span>施工</span></div>
+  <div class="tab-item"><span class="tab-icon">&#129518;</span><span>定制</span></div>
+  <div class="tab-item"><span class="tab-icon">&#128100;</span><span>我的</span></div>
+</div>
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE R2: 选择房间 + 上传照片
+     ============================================================ -->
+<div>
+<div class="phone-label">R2. 选择房间 · 上传照片</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>AI效果图</h1>
+</div>
+
+<!-- Step indicator -->
+<div class="steps-bar">
+  <div class="sb-item active"><span class="sb-num">1</span><span class="sb-text">上传照片</span></div>
+  <div class="sb-line"></div>
+  <div class="sb-item"><span class="sb-num">2</span><span class="sb-text">选风格</span></div>
+  <div class="sb-line"></div>
+  <div class="sb-item"><span class="sb-num">3</span><span class="sb-text">生成</span></div>
+</div>
+
+<!-- 房间类型选择 -->
+<div class="section-header"><h2>选择房间</h2></div>
+<div class="room-grid">
+  <div class="room-item selected">
+    <span class="room-icon">&#128188;</span>
+    <span class="room-name">客厅</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#128164;</span>
+    <span class="room-name">主卧</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#127859;</span>
+    <span class="room-name">厨房</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#128703;</span>
+    <span class="room-name">卫生间</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#127748;</span>
+    <span class="room-name">阳台</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#127877;</span>
+    <span class="room-name">餐厅</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#128218;</span>
+    <span class="room-name">书房</span>
+  </div>
+  <div class="room-item">
+    <span class="room-icon">&#128737;</span>
+    <span class="room-name">儿童房</span>
+  </div>
+</div>
+
+<!-- 上传照片 -->
+<div class="section-header"><h2>上传房间照片</h2></div>
+<div class="photo-upload-area">
+  <div class="pua-main">
+    <div class="pua-preview" style="background:linear-gradient(135deg,#f5f0eb,#e8e0d8);">
+      <div class="pua-placeholder">
+        <span class="pua-camera">&#128247;</span>
+        <p>拍照或上传房间照片</p>
+      </div>
+    </div>
+  </div>
+  <div class="pua-tips">
+    <div class="pua-tip good">&#10003; 空房间效果最佳</div>
+    <div class="pua-tip good">&#10003; 正面拍摄，光线充足</div>
+    <div class="pua-tip bad">&#10007; 避免堆满杂物</div>
+    <div class="pua-tip bad">&#10007; 避免严重逆光</div>
+  </div>
+</div>
+
+<!-- 已上传的参考照片（可选） -->
+<div class="section-header"><h2>添加更多角度（可选）</h2></div>
+<div class="multi-angle">
+  <div class="ma-slot filled">
+    <div class="ma-img" style="background:linear-gradient(135deg,#f5f0eb,#e8e0d8);"></div>
+    <span>正面</span>
+  </div>
+  <div class="ma-slot">
+    <span class="ma-add">+</span>
+    <span>侧面</span>
+  </div>
+  <div class="ma-slot">
+    <span class="ma-add">+</span>
+    <span>全景</span>
+  </div>
+</div>
+
+<!-- 免费次数提示 -->
+<div class="free-count">
+  <span class="fc-icon">&#127381;</span>
+  <span>本月剩余 <strong>3</strong> 次免费生成</span>
+  <span class="fc-pro">Pro无限次 &#8250;</span>
+</div>
+
+<button class="btn-primary">下一步：选择风格 &#8250;</button>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE R3: 选择风格
+     ============================================================ -->
+<div>
+<div class="phone-label">R3. 选择风格 · 从案例库选</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>选择风格</h1>
+</div>
+
+<div class="steps-bar">
+  <div class="sb-item done"><span class="sb-num">&#10003;</span><span class="sb-text">上传照片</span></div>
+  <div class="sb-line done"></div>
+  <div class="sb-item active"><span class="sb-num">2</span><span class="sb-text">选风格</span></div>
+  <div class="sb-line"></div>
+  <div class="sb-item"><span class="sb-num">3</span><span class="sb-text">生成</span></div>
+</div>
+
+<!-- 已上传的照片缩略 -->
+<div class="uploaded-thumb">
+  <div class="ut-img" style="background:linear-gradient(135deg,#f5f0eb,#e8e0d8);"></div>
+  <div class="ut-info">
+    <span>客厅 · 已上传1张照片</span>
+    <span class="ut-change">更换 &#8250;</span>
+  </div>
+</div>
+
+<!-- 风格快速选择 -->
+<div class="section-header"><h2>选择装修风格</h2></div>
+<div class="style-grid">
+  <div class="style-item selected">
+    <div class="si-img" style="background:linear-gradient(135deg,#f8e8e0,#d4c0a8);"></div>
+    <span class="si-name">现代简约</span>
+    <span class="si-check">&#10003;</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#e8f0e4,#b8d4a8);"></div>
+    <span class="si-name">日式原木</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#f0e8d8,#d0c0a0);"></div>
+    <span class="si-name">新中式</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#e8e4f0,#c0b0d8);"></div>
+    <span class="si-name">轻奢</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#e4eef0,#a8ccd4);"></div>
+    <span class="si-name">北欧</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#f0ece4,#c8b898);"></div>
+    <span class="si-name">法式</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#2c2c2c,#4a4a4a);"></div>
+    <span class="si-name">工业风</span>
+  </div>
+  <div class="style-item">
+    <div class="si-img" style="background:linear-gradient(135deg,#f4f4f4,#d8d8d8);"></div>
+    <span class="si-name">极简白</span>
+  </div>
+</div>
+
+<!-- 或者从案例选 -->
+<div class="section-header"><h2>或从案例中选</h2><span class="see-all">更多 &#8250;</span></div>
+<div class="ref-scroll">
+  <div class="ref-card selected">
+    <div class="ref-img" style="background:linear-gradient(135deg,#f8e8e0,#d4c0a8);"></div>
+    <div class="ref-info">
+      <span class="ref-tag">已选</span>
+      <span class="ref-title">朝阳区 90㎡ 现代简约</span>
+    </div>
+  </div>
+  <div class="ref-card">
+    <div class="ref-img" style="background:linear-gradient(135deg,#e8f0e4,#b8d4a8);"></div>
+    <div class="ref-info">
+      <span class="ref-title">海淀区 75㎡ 日式原木</span>
+    </div>
+  </div>
+  <div class="ref-card">
+    <div class="ref-img" style="background:linear-gradient(135deg,#f0e8d8,#d0c0a0);"></div>
+    <div class="ref-info">
+      <span class="ref-title">西城区 110㎡ 新中式</span>
+    </div>
+  </div>
+</div>
+
+<!-- 生成数量 -->
+<div class="gen-options">
+  <span class="go-label">生成方案数</span>
+  <div class="go-btns">
+    <div class="go-btn">3张</div>
+    <div class="go-btn selected">4张</div>
+    <div class="go-btn pro">8张 <span class="pro-mini">PRO</span></div>
+  </div>
+</div>
+
+<button class="btn-primary">&#127912; 开始生成效果图</button>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE R4: AI生成中（loading动画）
+     ============================================================ -->
+<div>
+<div class="phone-label">R4. AI生成中 · loading</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>AI效果图</h1>
+</div>
+
+<div class="steps-bar">
+  <div class="sb-item done"><span class="sb-num">&#10003;</span><span class="sb-text">上传照片</span></div>
+  <div class="sb-line done"></div>
+  <div class="sb-item done"><span class="sb-num">&#10003;</span><span class="sb-text">选风格</span></div>
+  <div class="sb-line done"></div>
+  <div class="sb-item active"><span class="sb-num">3</span><span class="sb-text">生成</span></div>
+</div>
+
+<div class="gen-loading">
+  <div class="gl-visual">
+    <div class="gl-before" style="background:linear-gradient(135deg,#f5f0eb,#e8e0d8);">
+      <span class="gl-label">你的房间</span>
+    </div>
+    <div class="gl-arrow">
+      <div class="gl-sparkle">&#10024;</div>
+      <div class="gl-progress-bar">
+        <div class="gl-progress-fill" style="width:65%;"></div>
+      </div>
+    </div>
+    <div class="gl-after" style="background:linear-gradient(135deg,#f8e8e0,#d4c0a8);">
+      <span class="gl-label">生成中...</span>
+      <div class="gl-shimmer"></div>
+    </div>
+  </div>
+
+  <div class="gl-status">
+    <div class="gl-percent">65%</div>
+    <div class="gl-text">正在融合现代简约风格...</div>
+    <div class="gl-time">预计还需 12 秒</div>
+  </div>
+</div>
+
+<div class="gen-progress-list">
+  <div class="gp-item done">
+    <span class="gp-icon">&#10003;</span>
+    <span class="gp-text">分析房间结构和布局</span>
+  </div>
+  <div class="gp-item done">
+    <span class="gp-icon">&#10003;</span>
+    <span class="gp-text">提取深度和空间信息</span>
+  </div>
+  <div class="gp-item active">
+    <span class="gp-icon loading-dot"></span>
+    <span class="gp-text">融合现代简约风格特征</span>
+  </div>
+  <div class="gp-item">
+    <span class="gp-icon pending-dot"></span>
+    <span class="gp-text">生成4套效果图</span>
+  </div>
+  <div class="gp-item">
+    <span class="gp-icon pending-dot"></span>
+    <span class="gp-text">优化光照和材质细节</span>
+  </div>
+</div>
+
+<div class="gen-tip">
+  <span>&#128161; 生成期间你可以浏览同风格案例获取灵感</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE R5: 生成结果 · 多方案选择
+     ============================================================ -->
+<div>
+<div class="phone-label">R5. 生成结果 · 多方案选择</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>效果图方案</h1>
+  <span class="header-share">&#8599;</span>
+</div>
+
+<div class="result-meta">
+  <span class="rm-room">客厅 · 现代简约</span>
+  <span class="rm-count">4套方案</span>
+</div>
+
+<!-- 方案卡片 -->
+<div class="result-grid">
+  <div class="result-card selected">
+    <div class="rc-img" style="background:linear-gradient(135deg,#f8e8e0,#c8a888);">
+      <span class="rc-badge best">A</span>
+      <div class="rc-overlay"></div>
+    </div>
+    <div class="rc-label">暖调简约</div>
+    <div class="rc-tags">
+      <span>暖灰+木色</span>
+      <span>开放明亮</span>
+    </div>
+  </div>
+  <div class="result-card">
+    <div class="rc-img" style="background:linear-gradient(135deg,#e8ecf0,#a8b8c8);">
+      <span class="rc-badge">B</span>
+    </div>
+    <div class="rc-label">冷调简约</div>
+    <div class="rc-tags">
+      <span>灰白+金属</span>
+      <span>利落线条</span>
+    </div>
+  </div>
+  <div class="result-card">
+    <div class="rc-img" style="background:linear-gradient(135deg,#e8f0e4,#a8c8a0);">
+      <span class="rc-badge">C</span>
+    </div>
+    <div class="rc-label">木质感</div>
+    <div class="rc-tags">
+      <span>原木+白</span>
+      <span>自然温馨</span>
+    </div>
+  </div>
+  <div class="result-card">
+    <div class="rc-img" style="background:linear-gradient(135deg,#f0ece4,#c8b898);">
+      <span class="rc-badge">D</span>
+    </div>
+    <div class="rc-label">质感灰</div>
+    <div class="rc-tags">
+      <span>微水泥+布艺</span>
+      <span>高级质感</span>
+    </div>
+  </div>
+</div>
+
+<!-- 对比查看 -->
+<div class="compare-entry">
+  <span class="ce-icon">&#128256;</span>
+  <span class="ce-text">改造前 vs 改造后 对比</span>
+  <span class="ce-arrow">&#8250;</span>
+</div>
+
+<!-- 选中方案的操作 -->
+<div class="selected-actions">
+  <div class="sa-item">
+    <span class="sa-icon">&#128176;</span>
+    <div class="sa-text">
+      <strong>这个风格要花多少钱？</strong>
+      <span>AI预算估算</span>
+    </div>
+    <span class="sa-arrow">&#8250;</span>
+  </div>
+  <div class="sa-item">
+    <span class="sa-icon">&#128196;</span>
+    <div class="sa-text">
+      <strong>生成材料清单</strong>
+      <span>地板、墙面、灯具、家具</span>
+    </div>
+    <span class="sa-arrow">&#8250;</span>
+  </div>
+  <div class="sa-item">
+    <span class="sa-icon">&#127968;</span>
+    <div class="sa-text">
+      <strong>看同风格真实案例</strong>
+      <span>3套同户型真实花费</span>
+    </div>
+    <span class="sa-arrow">&#8250;</span>
+  </div>
+</div>
+
+<!-- 底部操作 -->
+<div class="result-footer">
+  <button class="btn-secondary-sm">重新生成</button>
+  <button class="btn-secondary-sm">换风格</button>
+  <button class="btn-primary-sm">下载高清图</button>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+
+<!-- ============================================================
+     PAGE R6: 方案详情 + 预算估算（核心闭环页）
+     ============================================================ -->
+<div>
+<div class="phone-label">R6. 方案详情 · 预算估算（闭环）</div>
+<div class="phone-frame">
+<div class="screen">
+<div class="status-bar">
+  <span class="time">9:41</span>
+  <div class="status-icons"><span class="signal">&#9679;&#9679;&#9679;</span><span class="battery">&#9645;</span></div>
+</div>
+<div class="page-header">
+  <div class="back-btn">&#8249;</div>
+  <h1>方案详情</h1>
+  <span class="header-share">&#8599;</span>
+</div>
+
+<!-- 大图 -->
+<div class="detail-hero" style="background:linear-gradient(135deg,#f8e8e0,#c8a888);">
+  <div class="dh-badge">方案A · 暖调简约</div>
+  <div class="dh-actions">
+    <span class="dh-btn">&#128242; 对比</span>
+    <span class="dh-btn">&#128190; 保存</span>
+    <span class="dh-btn">&#128228; 分享</span>
+  </div>
+</div>
+
+<!-- AI预算估算 -->
+<div class="budget-estimate">
+  <div class="be-header">
+    <h3>&#128176; AI预算估算</h3>
+    <span class="be-badge">基于效果图分析</span>
+  </div>
+  <div class="be-total">
+    <span class="be-label">客厅改造预估</span>
+    <span class="be-amount">&#165;32,000 - 45,000</span>
+  </div>
+  <div class="be-breakdown">
+    <div class="be-row">
+      <span class="be-cat">墙面工程（微水泥质感）</span>
+      <span class="be-price">¥5,000 - 7,000</span>
+    </div>
+    <div class="be-row">
+      <span class="be-cat">地板（浅色木地板）</span>
+      <span class="be-price">¥6,000 - 9,000</span>
+    </div>
+    <div class="be-row">
+      <span class="be-cat">灯具（筒灯+吊灯）</span>
+      <span class="be-price">¥2,000 - 4,000</span>
+    </div>
+    <div class="be-row">
+      <span class="be-cat">窗帘+布艺</span>
+      <span class="be-price">¥3,000 - 5,000</span>
+    </div>
+    <div class="be-row">
+      <span class="be-cat">家具（沙发+茶几+电视柜）</span>
+      <span class="be-price">¥10,000 - 15,000</span>
+    </div>
+    <div class="be-row">
+      <span class="be-cat">装饰+绿植</span>
+      <span class="be-price">¥1,500 - 3,000</span>
+    </div>
+    <div class="be-row">
+      <span class="be-cat">人工费</span>
+      <span class="be-price">¥4,500 - 6,000</span>
+    </div>
+  </div>
+  <div class="be-note">基于北京朝阳区市场均价 · 仅供参考</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 同风格真实案例 -->
+<div class="section-header"><h2>同风格真实花费</h2></div>
+<div class="real-case-list">
+  <div class="rcase-item">
+    <div class="rcase-img" style="background:linear-gradient(135deg,#f8e8e0,#d4c0a8);"></div>
+    <div class="rcase-info">
+      <div class="rcase-title">朝阳区 90㎡ 现代简约</div>
+      <div class="rcase-detail">客厅花费 ¥38,200 · 全屋 12.8万</div>
+      <div class="rcase-link">查看完整花费 &#8250;</div>
+    </div>
+  </div>
+  <div class="rcase-item">
+    <div class="rcase-img" style="background:linear-gradient(135deg,#f8e8e0,#e0d0c0);"></div>
+    <div class="rcase-info">
+      <div class="rcase-title">望京 89㎡ 现代简约</div>
+      <div class="rcase-detail">客厅花费 ¥42,000 · 全屋 15.2万</div>
+      <div class="rcase-link">查看完整花费 &#8250;</div>
+    </div>
+  </div>
+</div>
+
+<!-- 其他房间 -->
+<div class="section-header"><h2>继续生成其他房间</h2></div>
+<div class="room-gen-row">
+  <div class="rg-item done">
+    <span class="rg-icon">&#128188;</span>
+    <span class="rg-name">客厅</span>
+    <span class="rg-status">&#10003; 已生成</span>
+  </div>
+  <div class="rg-item">
+    <span class="rg-icon">&#128164;</span>
+    <span class="rg-name">主卧</span>
+    <span class="rg-status rg-generate">生成 &#8250;</span>
+  </div>
+  <div class="rg-item">
+    <span class="rg-icon">&#127859;</span>
+    <span class="rg-name">厨房</span>
+    <span class="rg-status rg-generate">生成 &#8250;</span>
+  </div>
+  <div class="rg-item">
+    <span class="rg-icon">&#128703;</span>
+    <span class="rg-name">卫生间</span>
+    <span class="rg-status rg-generate">生成 &#8250;</span>
+  </div>
+</div>
+
+<!-- CTA：全屋预算 -->
+<div class="full-house-cta">
+  <div class="fhc-left">
+    <span class="fhc-icon">&#127968;</span>
+    <div class="fhc-text">
+      <strong>一键生成全屋效果图+预算</strong>
+      <span>包含所有房间 · 完整装修方案</span>
+    </div>
+  </div>
+  <span class="fhc-btn">生成全屋 &#8250;</span>
+</div>
+
+<div class="pro-card-inline">
+  <span class="pci-badge">PRO</span>
+  <span class="pci-text">Pro会员：全屋无限生成 + 高清PDF导出 + 材料清单</span>
+  <span class="pci-arrow">&#8250;</span>
+</div>
+
+<div class="spacer"></div>
+</div><!-- screen -->
+</div><!-- phone-frame -->
+</div>
+
+</div><!-- phones-container -->
+
+<div class="page-footer">
+  <p>装好家 v3.1 — AI效果图获客闭环</p>
+  <p>核心链路：看案例 → 生成效果图 → AI预算估算 → 真实案例花费 → 报价审核 → 材料比价</p>
+</div>
+
+</body>
+</html>

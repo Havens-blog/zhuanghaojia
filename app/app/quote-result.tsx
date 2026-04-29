@@ -1,0 +1,166 @@
+import {
+  View, Text, Pressable, ScrollView, StyleSheet,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
+
+const ISSUES = [
+  { icon: '⚠', title: '水电改造单价偏高', desc: '报价 160元/m，市场均价 80-120元/m', tag: '溢价 33%', tagColor: '#ff385c' },
+  { icon: '⚠', title: '瓷砖铺贴人工费翻倍', desc: '报价 85元/㎡，市场均价 40-55元/㎡', tag: '溢价 55%', tagColor: '#ff385c' },
+  { icon: '⚠', title: '防水工程漏项', desc: '报价单未包含卫生间防水涂刷项目', tag: '漏项', tagColor: '#e07912' },
+  { icon: '⚠', title: '垃圾清运费未标注', desc: '装修垃圾清运费未在报价中体现', tag: '漏项', tagColor: '#e07912' },
+  { icon: '✓', title: '乳胶漆项目合理', desc: '立邦净味全效 35元/㎡，价格合理', tag: '正常', tagColor: '#008a05' },
+];
+
+export default function QuoteResultScreen() {
+  const router = useRouter();
+
+  return (
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <ScrollView style={styles.scrollView}>
+        <View style={styles.navBar}>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={styles.backBtn}>‹</Text>
+          </Pressable>
+          <Text style={styles.navTitle}>审核结果</Text>
+          <Text style={styles.shareBtn}>↗</Text>
+        </View>
+
+        {/* Health score */}
+        <View style={styles.scoreCard}>
+          <Text style={styles.scoreNum}>62</Text>
+          <Text style={styles.scoreUnit}>/100</Text>
+          <Text style={styles.scoreLabel}>报价健康度 · 建议优化</Text>
+          <View style={styles.scoreSummary}>
+            <Text style={styles.summaryText}>
+              报价总额 <Text style={styles.bold}>¥158,000</Text> · 建议预算 <Text style={styles.bold}>¥132,000</Text>
+            </Text>
+            <Text style={styles.savings}>优化后可节省约 ¥26,000</Text>
+          </View>
+        </View>
+
+        {/* Issues */}
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>⚠ 发现 5 个问题</Text>
+        </View>
+        <View style={styles.issuesCard}>
+          {ISSUES.map((item, i) => (
+            <View key={i} style={[styles.issueItem, i > 0 && styles.issueBorder]}>
+              <Text style={[styles.issueIcon, { color: item.tagColor }]}>{item.icon}</Text>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={styles.issueTitle}>{item.title}</Text>
+                <Text style={styles.issueDesc}>{item.desc}</Text>
+              </View>
+              <View style={[styles.issueTag, { backgroundColor: `${item.tagColor}12` }]}>
+                <Text style={[styles.issueTagText, { color: item.tagColor }]}>{item.tag}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        {/* Pro card */}
+        <Pressable style={styles.proCard}>
+          <View style={styles.proBadge}>
+            <Text style={styles.proBadgeText}>PRO</Text>
+          </View>
+          <Text style={styles.proText}>查看详细对比分析和谈判要点</Text>
+          <Text style={styles.proArrow}>›</Text>
+        </Pressable>
+
+        {/* Actions */}
+        <View style={styles.actionRow}>
+          <Pressable style={styles.actionBtn}>
+            <Text style={styles.actionBtnText}>分享到群</Text>
+          </Pressable>
+          <Pressable style={styles.actionBtn}>
+            <Text style={styles.actionBtnText}>谈判要点</Text>
+          </Pressable>
+          <Pressable style={styles.actionBtn}>
+            <Text style={styles.actionBtnText}>对比报价</Text>
+          </Pressable>
+        </View>
+
+        <Pressable style={styles.primaryBtn}>
+          <Text style={styles.primaryBtnText}>导出审核报告</Text>
+        </Pressable>
+
+        <View style={styles.spacer} />
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: Colors.canvas },
+  scrollView: { flex: 1 },
+  navBar: {
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    paddingHorizontal: Spacing.base, paddingVertical: Spacing.md,
+  },
+  backBtn: { fontSize: 28, color: Colors.ink },
+  navTitle: { ...Typography.titleMd, color: Colors.ink },
+  shareBtn: { fontSize: 22, color: Colors.muted },
+  scoreCard: {
+    marginHorizontal: Spacing.base, alignItems: 'center',
+    backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md,
+    padding: Spacing.xl,
+  },
+  scoreNum: { ...Typography.displayXl, color: '#e07912', fontSize: 56, fontWeight: '700' },
+  scoreUnit: { ...Typography.titleMd, color: Colors.muted, marginTop: -8 },
+  scoreLabel: { ...Typography.bodySm, color: Colors.body, marginTop: Spacing.xs },
+  scoreSummary: { alignItems: 'center', marginTop: Spacing.md, gap: 4 },
+  summaryText: { ...Typography.bodySm, color: Colors.body, textAlign: 'center' },
+  bold: { fontWeight: '600', color: Colors.ink },
+  savings: { ...Typography.bodySm, color: Colors.primary, fontWeight: '600' },
+  sectionHeader: { paddingHorizontal: Spacing.base, paddingTop: Spacing.lg, paddingBottom: Spacing.sm },
+  sectionTitle: { ...Typography.titleMd, color: Colors.ink },
+  issuesCard: {
+    marginHorizontal: Spacing.base,
+    backgroundColor: Colors.canvas, borderRadius: Rounded.md,
+    borderWidth: 1, borderColor: Colors.hairlineSoft,
+    overflow: 'hidden',
+  },
+  issueItem: {
+    flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.md,
+    padding: Spacing.base,
+  },
+  issueBorder: { borderTopWidth: 1, borderTopColor: Colors.hairlineSoft },
+  issueIcon: { fontSize: 16, marginTop: 2 },
+  issueTitle: { ...Typography.bodySm, color: Colors.ink, fontWeight: '500' },
+  issueDesc: { ...Typography.badge, color: Colors.muted },
+  issueTag: {
+    borderRadius: Rounded.full, paddingHorizontal: Spacing.sm, paddingVertical: 2,
+  },
+  issueTagText: { ...Typography.badge, fontWeight: '600' },
+  proCard: {
+    flexDirection: 'row', alignItems: 'center', gap: Spacing.md,
+    marginHorizontal: Spacing.base, marginTop: Spacing.base,
+    backgroundColor: '#f3eeff', borderRadius: Rounded.md,
+    padding: Spacing.md,
+  },
+  proBadge: {
+    backgroundColor: Colors.proColor, borderRadius: Rounded.full,
+    paddingHorizontal: Spacing.sm, paddingVertical: 2,
+  },
+  proBadgeText: { ...Typography.badge, color: Colors.onPrimary, fontWeight: '700' },
+  proText: { ...Typography.bodySm, color: Colors.body, flex: 1 },
+  proArrow: { fontSize: 20, color: Colors.muted },
+  actionRow: {
+    flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.sm,
+    marginHorizontal: Spacing.base, marginTop: Spacing.lg,
+  },
+  actionBtn: {
+    flex: 1, backgroundColor: Colors.canvas, borderRadius: Rounded.sm,
+    borderWidth: 1, borderColor: Colors.ink,
+    paddingVertical: Spacing.md, alignItems: 'center',
+  },
+  actionBtnText: { ...Typography.buttonSm, color: Colors.ink },
+  primaryBtn: {
+    marginHorizontal: Spacing.base, marginTop: Spacing.base,
+    backgroundColor: Colors.primary, borderRadius: Rounded.sm,
+    paddingVertical: Spacing.md + 2, alignItems: 'center',
+  },
+  primaryBtnText: { ...Typography.buttonMd, color: Colors.onPrimary },
+  spacer: { height: 40 },
+});
