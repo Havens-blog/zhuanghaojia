@@ -1,12 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
 import {
-  View, Text, Pressable, ScrollView, ActivityIndicator, StyleSheet,
+    ActivityIndicator,
+    Pressable, ScrollView,
+    StyleSheet,
+    Text,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { Colors, Typography, Spacing, Rounded, Shadows } from '../src/theme/tokens';
 import { fetchUserQuotes } from '../src/lib/api-quotes';
 import type { Quote } from '../src/lib/api-types';
+import { Colors, Rounded, Spacing, Typography } from '../src/theme/tokens';
 
 function formatTimeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -21,6 +25,29 @@ export default function QuoteUploadScreen() {
   const router = useRouter();
   const [recent, setRecent] = useState<Quote[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedFile, setSelectedFile] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handlePickFile = () => {
+    if (Platform.OS === 'web') {
+      // Create a hidden file input for web
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*,.pdf,.xlsx,.xls';
+      input.onchange = (e: any) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          setSelectedFile(file.name);
+          // Navigate to analyzing page
+          router.push('/quote-analyzing');
+        }
+      };
+      input.click();
+    } else {
+      // On native, just navigate for now (would use expo-image-picker)
+      router.push('/quote-analyzing');
+    }
+  };
 
   useEffect(() => {
     let ignore = false;
@@ -49,7 +76,7 @@ export default function QuoteUploadScreen() {
         </Text>
 
         {/* Upload area */}
-        <Pressable style={styles.uploadArea} onPress={() => router.push('/quote-analyzing')}>
+        <Pressable style={styles.uploadArea} onPress={handlePickFile}>
           <Text style={styles.uploadIcon}>📷</Text>
           <Text style={styles.uploadTitle}>拍照上传报价单</Text>
           <Text style={styles.uploadSub}>支持 PDF / 图片 / Excel 格式</Text>
