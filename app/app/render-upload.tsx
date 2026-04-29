@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
+import { useRenderFlowStore } from '../src/stores';
 
 const ROOMS = [
   { icon: '🏢', name: '客厅' },
@@ -19,6 +20,7 @@ const ROOMS = [
 
 export default function RenderUploadScreen() {
   const router = useRouter();
+  const { setRoomType } = useRenderFlowStore();
   const [selectedRoom, setSelectedRoom] = useState('客厅');
 
   return (
@@ -102,13 +104,18 @@ export default function RenderUploadScreen() {
         <View style={styles.freeCount}>
           <Text style={styles.freeIcon}>🆓</Text>
           <Text style={styles.freeText}>本月剩余 <Text style={styles.bold}>3</Text> 次免费生成</Text>
-          <Text style={styles.freePro}>Pro无限次 ›</Text>
+          <Pressable onPress={() => router.push('/login')}>
+            <Text style={styles.freePro}>Pro无限次 ›</Text>
+          </Pressable>
         </View>
 
         {/* CTA */}
         <Pressable
           style={styles.primaryBtn}
-          onPress={() => router.push('/render-style')}
+          onPress={() => {
+            setRoomType(selectedRoom);
+            router.push('/render-style');
+          }}
         >
           <Text style={styles.primaryBtnText}>下一步：选择风格 ›</Text>
         </Pressable>

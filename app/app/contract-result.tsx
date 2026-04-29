@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -20,7 +20,9 @@ export default function ContractResultScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.navBar}>
-          <Text style={styles.backBtn} onPress={() => router.back()}>‹</Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={styles.backBtn}>‹</Text>
+          </Pressable>
           <Text style={styles.navTitle}>审查结果</Text>
         </View>
 
@@ -55,10 +57,10 @@ export default function ContractResultScreen() {
 
         {/* Actions */}
         <View style={styles.actionRow}>
-          <Pressable style={styles.secondaryBtn}>
+          <Pressable style={styles.secondaryBtn} onPress={() => Alert.alert('分享', '合同审查结果分享功能开发中')}>
             <Text style={styles.secondaryBtnText}>分享给律师</Text>
           </Pressable>
-          <Pressable style={styles.primaryBtn}>
+          <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('修改建议', 'AI修改建议生成中')}>
             <Text style={styles.primaryBtnText}>生成修改建议</Text>
           </Pressable>
         </View>

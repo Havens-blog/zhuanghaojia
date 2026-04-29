@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -32,7 +32,9 @@ export default function RenderResultsScreen() {
             <Text style={styles.backBtn}>‹</Text>
           </Pressable>
           <Text style={styles.navTitle}>效果图方案</Text>
-          <Text style={styles.shareBtn}>↗</Text>
+          <Pressable hitSlop={12} onPress={() => Alert.alert('分享', '效果图分享功能开发中')}>
+            <Text style={styles.shareBtn}>↗</Text>
+          </Pressable>
         </View>
 
         <View style={styles.meta}>
@@ -67,7 +69,7 @@ export default function RenderResultsScreen() {
         </View>
 
         {/* Compare entry */}
-        <Pressable style={styles.compareEntry}>
+        <Pressable style={styles.compareEntry} onPress={() => router.push('/render-detail')}>
           <Text style={{ fontSize: 16 }}>🔲</Text>
           <Text style={styles.compareText}>改造前 vs 改造后 对比</Text>
           <Text style={styles.compareArrow}>›</Text>
@@ -75,7 +77,7 @@ export default function RenderResultsScreen() {
 
         {/* Actions for selected */}
         <View style={styles.actionList}>
-          <Pressable style={styles.actionItem}>
+          <Pressable style={styles.actionItem} onPress={() => router.push('/render-detail')}>
             <Text style={{ fontSize: 18 }}>💰</Text>
             <View style={{ flex: 1 }}>
               <Text style={styles.actionTitle}>这个风格要花多少钱？</Text>
@@ -83,7 +85,7 @@ export default function RenderResultsScreen() {
             </View>
             <Text style={styles.actionArrow}>›</Text>
           </Pressable>
-          <Pressable style={styles.actionItem}>
+          <Pressable style={styles.actionItem} onPress={() => router.push('/render-detail')}>
             <Text style={{ fontSize: 18 }}>📋</Text>
             <View style={{ flex: 1 }}>
               <Text style={styles.actionTitle}>生成材料清单</Text>
@@ -106,13 +108,13 @@ export default function RenderResultsScreen() {
 
         {/* Footer buttons */}
         <View style={styles.footerBtns}>
-          <Pressable style={styles.secondaryBtn}>
+          <Pressable style={styles.secondaryBtn} onPress={() => router.push('/render-generating')}>
             <Text style={styles.secondaryBtnText}>重新生成</Text>
           </Pressable>
-          <Pressable style={styles.secondaryBtn}>
+          <Pressable style={styles.secondaryBtn} onPress={() => router.push('/render-style')}>
             <Text style={styles.secondaryBtnText}>换风格</Text>
           </Pressable>
-          <Pressable style={styles.primaryBtn}>
+          <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('Pro功能', '高清下载为Pro会员功能')}>
             <Text style={styles.primaryBtnText}>下载高清图</Text>
           </Pressable>
         </View>

@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -24,7 +24,9 @@ export default function QuoteResultScreen() {
             <Text style={styles.backBtn}>‹</Text>
           </Pressable>
           <Text style={styles.navTitle}>审核结果</Text>
-          <Text style={styles.shareBtn}>↗</Text>
+          <Pressable hitSlop={12} onPress={() => Alert.alert('分享', '审核报告分享功能开发中')}>
+            <Text style={styles.shareBtn}>↗</Text>
+          </Pressable>
         </View>
 
         {/* Health score */}
@@ -60,7 +62,7 @@ export default function QuoteResultScreen() {
         </View>
 
         {/* Pro card */}
-        <Pressable style={styles.proCard}>
+        <Pressable style={styles.proCard} onPress={() => router.push('/login')}>
           <View style={styles.proBadge}>
             <Text style={styles.proBadgeText}>PRO</Text>
           </View>
@@ -70,18 +72,18 @@ export default function QuoteResultScreen() {
 
         {/* Actions */}
         <View style={styles.actionRow}>
-          <Pressable style={styles.actionBtn}>
+          <Pressable style={styles.actionBtn} onPress={() => Alert.alert('分享', '分享到群功能开发中')}>
             <Text style={styles.actionBtnText}>分享到群</Text>
           </Pressable>
-          <Pressable style={styles.actionBtn}>
+          <Pressable style={styles.actionBtn} onPress={() => Alert.alert('谈判要点', 'AI谈判要点生成中')}>
             <Text style={styles.actionBtnText}>谈判要点</Text>
           </Pressable>
-          <Pressable style={styles.actionBtn}>
+          <Pressable style={styles.actionBtn} onPress={() => router.push('/quote-compare')}>
             <Text style={styles.actionBtnText}>对比报价</Text>
           </Pressable>
         </View>
 
-        <Pressable style={styles.primaryBtn}>
+        <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('导出', '审核报告导出功能开发中')}>
           <Text style={styles.primaryBtnText}>导出审核报告</Text>
         </Pressable>
 

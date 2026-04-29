@@ -29,7 +29,7 @@ export default function QuoteUploadScreen() {
         </Text>
 
         {/* Upload area */}
-        <Pressable style={styles.uploadArea}>
+        <Pressable style={styles.uploadArea} onPress={() => router.push('/quote-analyzing')}>
           <Text style={styles.uploadIcon}>📷</Text>
           <Text style={styles.uploadTitle}>拍照上传报价单</Text>
           <Text style={styles.uploadSub}>支持 PDF / 图片 / Excel 格式</Text>
@@ -46,7 +46,7 @@ export default function QuoteUploadScreen() {
         </View>
 
         {/* Manual entries */}
-        <Pressable style={styles.manualItem}>
+        <Pressable style={styles.manualItem} onPress={() => router.push('/quote-analyzing')}>
           <Text style={styles.manualIcon}>📝</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.manualTitle}>手动输入项目</Text>
@@ -54,7 +54,7 @@ export default function QuoteUploadScreen() {
           </View>
           <Text style={styles.manualArrow}>›</Text>
         </Pressable>
-        <Pressable style={styles.manualItem}>
+        <Pressable style={styles.manualItem} onPress={() => router.push('/quote-result')}>
           <Text style={styles.manualIcon}>💾</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.manualTitle}>历史报价单</Text>
@@ -74,7 +74,7 @@ export default function QuoteUploadScreen() {
         {/* Recent */}
         <Text style={styles.sectionTitle}>最近审核</Text>
         {RECENT.map((item) => (
-          <Pressable key={item.id} style={styles.recentItem}>
+          <Pressable key={item.id} style={styles.recentItem} onPress={() => router.push('/quote-result')}>
             <View style={[styles.recentBadge, { backgroundColor: `${item.color}15` }]}>
               <Text style={[styles.recentBadgeText, { color: item.color }]}>{item.badge}</Text>
             </View>

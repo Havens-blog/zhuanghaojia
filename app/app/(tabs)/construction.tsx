@@ -1,7 +1,8 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../../src/theme/tokens';
 
 interface StepItem {
@@ -21,12 +22,15 @@ const STEPS: StepItem[] = [
 ];
 
 export default function ConstructionScreen() {
+  const router = useRouter();
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>施工进度</Text>
-          <Text style={styles.bell}>🔔</Text>
+          <Pressable hitSlop={12} onPress={() => Alert.alert('通知', '暂无新通知')}>
+            <Text style={styles.bell}>🔔</Text>
+          </Pressable>
         </View>
 
         {/* Project card */}
@@ -61,17 +65,19 @@ export default function ConstructionScreen() {
               泥瓦工程验收通过后支付第三期款 ¥25,600（占比20%）
             </Text>
           </View>
-          <Text style={styles.alertArrow}>›</Text>
+          <Pressable style={{ justifyContent: 'center' }} onPress={() => router.push('/budget')}>
+            <Text style={styles.alertArrow}>›</Text>
+          </Pressable>
         </View>
 
         {/* Enterprise health */}
-        <View style={styles.healthBar}>
+        <Pressable style={styles.healthBar} onPress={() => router.push('/enterprise')}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
             <Text style={{ fontSize: 12 }}>🟢</Text>
             <Text style={styles.healthText}>施工方"王工长团队"经营正常</Text>
           </View>
           <Text style={styles.healthLink}>详情 ›</Text>
-        </View>
+        </Pressable>
 
         {/* Timeline */}
         <View style={styles.sectionHeader}>
@@ -97,7 +103,7 @@ export default function ConstructionScreen() {
                   </View>
                 )}
                 {step.status === 'active' && (
-                  <Pressable style={styles.inspectBtn}>
+                  <Pressable style={styles.inspectBtn} onPress={() => router.push('/ai-inspection')}>
                     <Text style={styles.inspectBtnText}>📷 今日需验收厨卫贴砖</Text>
                   </Pressable>
                 )}
@@ -107,7 +113,7 @@ export default function ConstructionScreen() {
         </View>
 
         {/* AI inspect CTA */}
-        <Pressable style={styles.aiCard}>
+        <Pressable style={styles.aiCard} onPress={() => router.push('/ai-inspection')}>
           <Text style={{ fontSize: 24 }}>🤖</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.aiTitle}>AI快速验收</Text>

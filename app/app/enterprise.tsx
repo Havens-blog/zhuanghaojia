@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -26,15 +26,17 @@ export default function EnterpriseScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.navBar}>
-          <Text style={styles.backBtn} onPress={() => router.back()}>‹</Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={styles.backBtn}>‹</Text>
+          </Pressable>
           <Text style={styles.navTitle}>装企查询</Text>
         </View>
 
         {/* Search bar */}
-        <View style={styles.searchBar}>
+        <Pressable style={styles.searchBar} onPress={() => Alert.alert('搜索', '装企搜索功能开发中')}>
           <Text style={styles.searchIcon}>🔍</Text>
           <Text style={styles.searchPlaceholder}>搜索装修公司名称...</Text>
-        </View>
+        </Pressable>
 
         {/* Enterprise card */}
         <View style={styles.enterpriseCard}>

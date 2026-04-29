@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -26,7 +26,9 @@ export default function AiInspectionScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.navBar}>
-          <Text style={styles.backBtn} onPress={() => router.back()}>‹</Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={styles.backBtn}>‹</Text>
+          </Pressable>
           <Text style={styles.navTitle}>AI施工验收</Text>
         </View>
 
@@ -90,27 +92,27 @@ export default function AiInspectionScreen() {
             <Text style={styles.scStep}>2. 声音清脆 = 粘贴牢固；声音沉闷 = 可能空鼓</Text>
             <Text style={styles.scStep}>3. 标记空鼓位置，记录自查结果</Text>
           </View>
-          <Pressable style={styles.scBtn}>
+          <Pressable style={styles.scBtn} onPress={() => Alert.alert('记录', '自查结果已记录')}>
             <Text style={styles.scBtnText}>记录自查结果</Text>
           </Pressable>
         </View>
 
         {/* Pro service */}
-        <View style={styles.proServiceCard}>
+        <Pressable style={styles.proServiceCard} onPress={() => Alert.alert('预约', '专业验房服务预约功能开发中')}>
           <Text style={{ fontSize: 24 }}>👷</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.proServiceTitle}>专业验房服务</Text>
             <Text style={styles.proServiceSub}>持证验房师上门 · 含空鼓检测</Text>
           </View>
           <Text style={styles.proServicePrice}>¥299/次</Text>
-        </View>
+        </Pressable>
 
         {/* Actions */}
         <View style={styles.actionRow}>
-          <Pressable style={styles.secondaryBtn}>
+          <Pressable style={styles.secondaryBtn} onPress={() => Alert.alert('整改单', '整改单已生成')}>
             <Text style={styles.secondaryBtnText}>生成整改单</Text>
           </Pressable>
-          <Pressable style={styles.primaryBtn}>
+          <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('检测', '请对下一个项目拍照检测')}>
             <Text style={styles.primaryBtnText}>📷 继续检测</Text>
           </Pressable>
         </View>

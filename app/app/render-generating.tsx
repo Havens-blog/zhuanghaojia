@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import {
-  View, Text, ActivityIndicator, ScrollView, StyleSheet,
+  View, Text, Pressable, ActivityIndicator, ScrollView, StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -15,6 +16,13 @@ const STEPS = [
 
 export default function RenderGeneratingScreen() {
   const router = useRouter();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      router.replace('/render-results');
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [router]);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>

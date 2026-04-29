@@ -1,22 +1,26 @@
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../../src/theme/tokens';
 
 const MENU_ITEMS = [
-  { icon: '📋', title: '报价审核记录', sub: '3份报价 · 2份有风险' },
-  { icon: '💰', title: '预算管理', sub: '已支出 ¥93,100 / 预算 ¥150,000' },
-  { icon: '🏠', title: '装企查询', sub: '查看施工方经营状况' },
-  { icon: '🎁', title: '政策补贴', sub: '以旧换新补贴 · 补贴计算器' },
-  { icon: '📊', title: '我的数据贡献', sub: '已贡献3份报价数据 · 帮助了128位业主' },
+  { icon: '📋', title: '报价审核记录', sub: '3份报价 · 2份有风险', route: '/review' as const },
+  { icon: '💰', title: '预算管理', sub: '已支出 ¥93,100 / 预算 ¥150,000', route: '/budget' as const },
+  { icon: '🏠', title: '装企查询', sub: '查看施工方经营状况', route: '/enterprise' as const },
+  { icon: '🎁', title: '政策补贴', sub: '以旧换新补贴 · 补贴计算器', route: '/budget' as const },
+  { icon: '📊', title: '我的数据贡献', sub: '已贡献3份报价数据 · 帮助了128位业主', route: '/review' as const },
 ];
 
 export default function ProfileScreen() {
+  const router = useRouter();
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>我的</Text>
-          <Text style={styles.gear}>⚙️</Text>
+          <Pressable hitSlop={12} onPress={() => router.push('/login')}>
+            <Text style={styles.gear}>⚙️</Text>
+          </Pressable>
         </View>
 
         {/* Profile header */}
@@ -29,7 +33,7 @@ export default function ProfileScreen() {
         </View>
 
         {/* Pro card */}
-        <Pressable style={styles.proCard}>
+        <Pressable style={styles.proCard} onPress={() => router.push('/login')}>
           <Text style={styles.proCrown}>👑</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.proTitle}>升级 Pro 会员</Text>
@@ -72,14 +76,20 @@ export default function ProfileScreen() {
           </View>
           <View style={styles.projectFooter}>
             <Text style={styles.projectProgress}>进度 47%</Text>
-            <Text style={styles.projectLink}>查看详情 ›</Text>
+            <Pressable onPress={() => router.push('/construction')}>
+              <Text style={styles.projectLink}>查看详情 ›</Text>
+            </Pressable>
           </View>
         </View>
 
         {/* Menu list */}
         <View style={styles.menuSection}>
           {MENU_ITEMS.map((item, i) => (
-            <Pressable key={item.title} style={[styles.menuItem, i > 0 && styles.menuBorder]}>
+            <Pressable
+              key={item.title}
+              style={[styles.menuItem, i > 0 && styles.menuBorder]}
+              onPress={() => item.route ? router.push(item.route) : null}
+            >
               <Text style={styles.menuIcon}>{item.icon}</Text>
               <View style={{ flex: 1 }}>
                 <Text style={styles.menuTitle}>{item.title}</Text>

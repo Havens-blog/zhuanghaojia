@@ -1,5 +1,5 @@
 import {
-  View, Text, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -27,9 +27,13 @@ export default function CaseDetailScreen() {
       <ScrollView style={styles.scrollView}>
         {/* Nav */}
         <View style={styles.navBar}>
-          <Text style={styles.backBtn} onPress={() => router.back()}>‹</Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={styles.backBtn}>‹</Text>
+          </Pressable>
           <Text style={styles.navTitle}>案例详情</Text>
-          <Text style={styles.shareBtn}>↗</Text>
+          <Pressable hitSlop={12} onPress={() => Alert.alert('分享', '案例分享功能开发中')}>
+            <Text style={styles.shareBtn}>↗</Text>
+          </Pressable>
         </View>
 
         {/* Hero */}
@@ -89,7 +93,9 @@ export default function CaseDetailScreen() {
         {/* Similar cases */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>同户型案例</Text>
-          <Text style={styles.sectionAction}>更多 ›</Text>
+          <Pressable onPress={() => Alert.alert('提示', '更多案例即将上线')}>
+            <Text style={styles.sectionAction}>更多 ›</Text>
+          </Pressable>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.similarScroll}>
           {SIMILAR.map((c, i) => (
@@ -109,13 +115,13 @@ export default function CaseDetailScreen() {
         </ScrollView>
 
         {/* Pro card */}
-        <View style={styles.proCard}>
+        <Pressable style={styles.proCard} onPress={() => router.push('/login')}>
           <View style={styles.proTag}>
             <Text style={styles.proTagText}>PRO</Text>
           </View>
           <Text style={styles.proText}>查看所有同户型案例的完整花费明细</Text>
           <Text style={styles.proArrow}>›</Text>
-        </View>
+        </Pressable>
 
         <View style={styles.spacer} />
       </ScrollView>

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
+import { useRenderFlowStore } from '../src/stores';
 
 const STYLES = [
   { name: '现代简约', c1: '#f8e8e0', c2: '#d4c0a8' },
@@ -25,6 +26,7 @@ const REF_CASES = [
 
 export default function RenderStyleScreen() {
   const router = useRouter();
+  const { setStyle, setGenCount: setStoreGenCount } = useRenderFlowStore();
   const [selectedStyle, setSelectedStyle] = useState('现代简约');
   const [genCount, setGenCount] = useState(4);
 
@@ -62,7 +64,9 @@ export default function RenderStyleScreen() {
           <View style={{ flex: 1 }}>
             <Text style={styles.thumbInfo}>客厅 · 已上传1张照片</Text>
           </View>
-          <Text style={styles.thumbChange}>更换 ›</Text>
+          <Pressable onPress={() => router.push('/render-upload')}>
+            <Text style={styles.thumbChange}>更换 ›</Text>
+          </Pressable>
         </View>
 
         {/* Style grid */}
@@ -88,7 +92,9 @@ export default function RenderStyleScreen() {
         {/* Reference cases */}
         <View style={styles.refHeader}>
           <Text style={styles.sectionTitle}>或从案例中选</Text>
-          <Text style={styles.refMore}>更多 ›</Text>
+          <Pressable onPress={() => Alert.alert('提示', '更多案例即将上线')}>
+            <Text style={styles.refMore}>更多 ›</Text>
+          </Pressable>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.refScroll}>
           {REF_CASES.map((c, i) => (
@@ -123,7 +129,11 @@ export default function RenderStyleScreen() {
 
         <Pressable
           style={styles.primaryBtn}
-          onPress={() => router.push('/render-generating')}
+          onPress={() => {
+            setStyle(selectedStyle);
+            setStoreGenCount(genCount);
+            router.push('/render-generating');
+          }}
         >
           <Text style={styles.primaryBtnText}>🎨 开始生成效果图</Text>
         </Pressable>

@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Typography, Spacing, Rounded } from '../../src/theme/tokens';
 
@@ -62,7 +62,9 @@ export default function CustomScreen() {
             </View>
             <View style={styles.recoPrice}>
               <Text style={styles.recoPriceText}>¥3,299</Text>
-              <Text style={styles.recoBuy}>去购买 ›</Text>
+              <Pressable onPress={() => Alert.alert('购买', '即将跳转至电商页面')}>
+                <Text style={styles.recoBuy}>去购买 ›</Text>
+              </Pressable>
             </View>
           </View>
         </View>

@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -47,7 +47,9 @@ export default function QuoteCompareScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scrollView}>
         <View style={styles.navBar}>
-          <Text style={styles.backBtn} onPress={() => router.back()}>‹</Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Text style={styles.backBtn}>‹</Text>
+          </Pressable>
           <Text style={styles.navTitle}>多份报价对比</Text>
         </View>
 
@@ -115,7 +117,7 @@ export default function QuoteCompareScreen() {
           </View>
         </View>
 
-        <Pressable style={styles.primaryBtn}>
+        <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('导出', '对比报告导出功能开发中')}>
           <Text style={styles.primaryBtnText}>导出对比报告</Text>
         </Pressable>
 

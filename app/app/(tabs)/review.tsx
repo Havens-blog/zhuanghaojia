@@ -78,7 +78,7 @@ export default function ReviewScreen() {
           <Text style={styles.sectionTitle}>最近审核</Text>
         </View>
         {RECENT_ITEMS.map((item) => (
-          <Pressable key={item.id} style={styles.recentItem}>
+          <Pressable key={item.id} style={styles.recentItem} onPress={() => router.push('/quote-result')}>
             <View style={[styles.recentBadge, { backgroundColor: `${item.badgeColor}15` }]}>
               <Text style={[styles.recentBadgeText, { color: item.badgeColor }]}>
                 {item.badge}

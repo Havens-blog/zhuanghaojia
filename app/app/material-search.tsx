@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -62,7 +62,7 @@ export default function MaterialSearchScreen() {
             <Text style={styles.searchIcon}>🔍</Text>
             <Text style={styles.searchPlaceholder}>搜索材料品牌、型号...</Text>
           </View>
-          <Pressable style={styles.scanBtn}>
+          <Pressable style={styles.scanBtn} onPress={() => Alert.alert('扫码', '扫码比价功能开发中')}>
             <Text style={styles.scanBtnText}>📷 扫码</Text>
           </Pressable>
         </View>
@@ -70,7 +70,9 @@ export default function MaterialSearchScreen() {
         {/* Section header */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>热门比价</Text>
-          <Text style={styles.sectionAction}>更多 ›</Text>
+          <Pressable onPress={() => Alert.alert('提示', '更多材料即将上线')}>
+            <Text style={styles.sectionAction}>更多 ›</Text>
+          </Pressable>
         </View>
 
         {/* Material cards */}
@@ -102,7 +104,7 @@ export default function MaterialSearchScreen() {
 
             <View style={styles.matActions}>
               <Text style={styles.matSave}>💰 {mat.saveText}</Text>
-              <Pressable style={styles.buyBtn}>
+              <Pressable style={styles.buyBtn} onPress={() => Alert.alert('购买', '即将跳转至电商页面')}>
                 <Text style={styles.buyBtnText}>去购买 ›</Text>
               </Pressable>
             </View>

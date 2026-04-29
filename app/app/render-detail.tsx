@@ -1,5 +1,5 @@
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -33,7 +33,9 @@ export default function RenderDetailScreen() {
             <Text style={styles.backBtn}>‹</Text>
           </Pressable>
           <Text style={styles.navTitle}>方案详情</Text>
-          <Text style={styles.shareBtn}>↗</Text>
+          <Pressable hitSlop={12} onPress={() => Alert.alert('分享', '效果图分享功能开发中')}>
+            <Text style={styles.shareBtn}>↗</Text>
+          </Pressable>
         </View>
 
         {/* Hero image */}
@@ -42,9 +44,15 @@ export default function RenderDetailScreen() {
             <Text style={styles.heroBadgeText}>方案A · 暖调简约</Text>
           </View>
           <View style={styles.heroActions}>
-            <Text style={styles.heroAction}>📱 对比</Text>
-            <Text style={styles.heroAction}>💾 保存</Text>
-            <Text style={styles.heroAction}>📤 分享</Text>
+            <Pressable onPress={() => Alert.alert('对比', '前后对比功能开发中')}>
+              <Text style={styles.heroAction}>📱 对比</Text>
+            </Pressable>
+            <Pressable onPress={() => Alert.alert('保存', '已保存到相册')}>
+              <Text style={styles.heroAction}>💾 保存</Text>
+            </Pressable>
+            <Pressable onPress={() => Alert.alert('分享', '效果图分享功能开发中')}>
+              <Text style={styles.heroAction}>📤 分享</Text>
+            </Pressable>
           </View>
         </View>
 
@@ -89,7 +97,7 @@ export default function RenderDetailScreen() {
               <Text style={styles.caseLink}>查看完整花费 ›</Text>
             </View>
           </Pressable>
-          <Pressable style={styles.caseItem}>
+          <Pressable style={styles.caseItem} onPress={() => router.push('/case-detail')}>
             <View style={[styles.caseImg, { backgroundColor: '#f8e8e0' }]} />
             <View style={{ flex: 1 }}>
               <Text style={styles.caseTitle}>望京 89㎡ 现代简约</Text>
@@ -105,7 +113,11 @@ export default function RenderDetailScreen() {
         </View>
         <View style={styles.roomRow}>
           {ROOMS.map((room) => (
-            <Pressable key={room.name} style={styles.roomItem}>
+            <Pressable
+              key={room.name}
+              style={styles.roomItem}
+              onPress={() => !room.done && router.push('/render-upload')}
+            >
               <Text style={styles.roomIcon}>{room.icon}</Text>
               <Text style={styles.roomName}>{room.name}</Text>
               {room.done ? (
@@ -118,7 +130,7 @@ export default function RenderDetailScreen() {
         </View>
 
         {/* Full house CTA */}
-        <Pressable style={styles.fullHouseCard}>
+        <Pressable style={styles.fullHouseCard} onPress={() => router.push('/render-upload')}>
           <Text style={{ fontSize: 24 }}>🏠</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.fhTitle}>一键生成全屋效果图+预算</Text>
@@ -128,13 +140,13 @@ export default function RenderDetailScreen() {
         </Pressable>
 
         {/* Pro card */}
-        <View style={styles.proCard}>
+        <Pressable style={styles.proCard} onPress={() => router.push('/login')}>
           <View style={styles.proTag}>
             <Text style={styles.proTagText}>PRO</Text>
           </View>
           <Text style={styles.proText}>Pro会员：全屋无限生成 + 高清PDF导出 + 材料清单</Text>
           <Text style={styles.proArrow}>›</Text>
-        </View>
+        </Pressable>
 
         <View style={styles.spacer} />
       </ScrollView>

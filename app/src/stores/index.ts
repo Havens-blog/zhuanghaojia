@@ -27,6 +27,39 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: () => set({ user: null, token: null, isAuthenticated: false }),
 }));
 
+/** Render flow state — tracks progress across R2→R3→R4→R5→R6 */
+interface RenderFlowState {
+  roomType: string;
+  style: string;
+  photoUris: string[];
+  genCount: number;
+  selectedPlan: string;
+  setRoomType: (room: string) => void;
+  setStyle: (style: string) => void;
+  setPhotoUris: (uris: string[]) => void;
+  setGenCount: (count: number) => void;
+  setSelectedPlan: (plan: string) => void;
+  reset: () => void;
+}
+
+const INITIAL_RENDER_FLOW = {
+  roomType: '',
+  style: '',
+  photoUris: [],
+  genCount: 4,
+  selectedPlan: 'A',
+};
+
+export const useRenderFlowStore = create<RenderFlowState>()((set) => ({
+  ...INITIAL_RENDER_FLOW,
+  setRoomType: (roomType) => set({ roomType }),
+  setStyle: (style) => set({ style }),
+  setPhotoUris: (photoUris) => set({ photoUris }),
+  setGenCount: (genCount) => set({ genCount }),
+  setSelectedPlan: (selectedPlan) => set({ selectedPlan }),
+  reset: () => set(INITIAL_RENDER_FLOW),
+}));
+
 /** Usage counts for free-tier limiting */
 interface UsageState {
   renderCount: number;
