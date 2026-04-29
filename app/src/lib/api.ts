@@ -4,7 +4,7 @@ import { useAuthStore } from '../stores';
 
 const BASE_URL = __DEV__
   ? 'http://localhost:8000'
-  : 'https://api.zhuanghaojia.com';
+  : 'http://47.83.129.89/api';
 
 interface ApiResponse<T> {
   data: T | null;
