@@ -1,34 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet, Alert,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
 import { useRenderFlowStore } from '../src/stores';
+import { fetchCases } from '../src/lib/api-cases';
+import type { CaseListItem } from '../src/lib/api-types';
 
 const STYLES = [
-  { name: '现代简约', c1: '#f8e8e0', c2: '#d4c0a8' },
-  { name: '日式原木', c1: '#e8f0e4', c2: '#b8d4a8' },
-  { name: '新中式', c1: '#f0e8d8', c2: '#d0c0a0' },
-  { name: '轻奢', c1: '#e8e4f0', c2: '#c0b0d8' },
-  { name: '北欧', c1: '#e4eef0', c2: '#a8ccd4' },
-  { name: '法式', c1: '#f0ece4', c2: '#c8b898' },
-  { name: '工业风', c1: '#2c2c2c', c2: '#4a4a4a' },
-  { name: '极简白', c1: '#f4f4f4', c2: '#d8d8d8' },
-];
-
-const REF_CASES = [
-  { title: '朝阳区 90㎡ 现代简约', c1: '#f8e8e0', c2: '#d4c0a8' },
-  { title: '海淀区 75㎡ 日式原木', c1: '#e8f0e4', c2: '#b8d4a8' },
-  { title: '西城区 110㎡ 新中式', c1: '#f0e8d8', c2: '#d0c0a0' },
+  { name: '现代简约', c1: '#f8e8e0' },
+  { name: '日式原木', c1: '#e8f0e4' },
+  { name: '新中式', c1: '#f0e8d8' },
+  { name: '轻奢', c1: '#e8e4f0' },
+  { name: '北欧', c1: '#e4eef0' },
+  { name: '法式', c1: '#f0ece4' },
+  { name: '工业风', c1: '#e8e4e0' },
+  { name: '极简白', c1: '#f4f4f4' },
 ];
 
 export default function RenderStyleScreen() {
   const router = useRouter();
-  const { setStyle, setGenCount: setStoreGenCount } = useRenderFlowStore();
+  const { roomType, photoUris, setStyle, setGenCount: setStoreGenCount } = useRenderFlowStore();
   const [selectedStyle, setSelectedStyle] = useState('现代简约');
   const [genCount, setGenCount] = useState(4);
+  const [refCases, setRefCases] = useState<CaseListItem[]>([]);
+
+  useEffect(() => {
+    fetchCases({ limit: 5 }).then((res) => setRefCases(res.items));
+  }, []);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -60,9 +61,13 @@ export default function RenderStyleScreen() {
 
         {/* Uploaded thumb */}
         <View style={styles.thumbRow}>
-          <View style={styles.thumbImg} />
+          {photoUris.length > 0 ? (
+            <Image source={{ uri: photoUris[0] }} style={styles.thumbImg} />
+          ) : (
+            <View style={styles.thumbImg} />
+          )}
           <View style={{ flex: 1 }}>
-            <Text style={styles.thumbInfo}>客厅 · 已上传1张照片</Text>
+            <Text style={styles.thumbInfo}>{roomType || '客厅'} · 已上传{photoUris.length || 1}张照片</Text>
           </View>
           <Pressable onPress={() => router.push('/render-upload')}>
             <Text style={styles.thumbChange}>更换 ›</Text>
@@ -92,20 +97,22 @@ export default function RenderStyleScreen() {
         {/* Reference cases */}
         <View style={styles.refHeader}>
           <Text style={styles.sectionTitle}>或从案例中选</Text>
-          <Pressable onPress={() => Alert.alert('提示', '更多案例即将上线')}>
-            <Text style={styles.refMore}>更多 ›</Text>
-          </Pressable>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.refScroll}>
-          {REF_CASES.map((c, i) => (
-            <Pressable key={i} style={[styles.refCard, i === 0 && styles.refSelected]}>
-              <View style={[styles.refImg, { backgroundColor: c.c1 }]} />
+          {refCases.map((c) => {
+            const styleColor = STYLES.find(s => s.name === c.style);
+            return (
+            <Pressable key={c.id} style={[styles.refCard, selectedStyle === c.style && styles.refSelected]}
+              onPress={() => setSelectedStyle(c.style)}>
+              <View style={[styles.refImg, { backgroundColor: styleColor?.c1 || '#f4f4f4' }]} />
               <View style={{ padding: Spacing.sm }}>
-                {i === 0 && <Text style={styles.refTag}>已选</Text>}
+                {selectedStyle === c.style && <Text style={styles.refTag}>已选</Text>}
                 <Text style={styles.refTitle}>{c.title}</Text>
+                <Text style={styles.refPrice}>{(c.total_cost / 10000).toFixed(1)}万</Text>
               </View>
             </Pressable>
-          ))}
+            );
+          })}
         </ScrollView>
 
         {/* Gen count */}
@@ -227,6 +234,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm, paddingVertical: 1, alignSelf: 'flex-start',
   },
   refTitle: { ...Typography.badge, color: Colors.ink, fontWeight: '500' },
+  refPrice: { ...Typography.badge, color: Colors.ink, fontWeight: '600', marginTop: 2 },
   genRow: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingHorizontal: Spacing.base, paddingTop: Spacing.xl,

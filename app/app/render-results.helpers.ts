@@ -3,34 +3,46 @@
 export interface PlanCard {
   id: string;
   label: string;
-  imageUrl: string;
   tags: string[];
 }
 
-export const FALLBACK_GRADIENTS: string[] = [
+const FALLBACK_COLORS: string[] = [
   '#f8e8e0', '#e8ecf0', '#e8f0e4', '#f0ece4',
 ];
 
-export function parseImageUrls(raw: string | null): string[] {
+/** Parse result_image_urls from backend — supports both plan objects and plain strings. */
+export function parsePlans(raw: string | null): PlanCard[] {
   if (!raw) return [];
   try {
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch { return []; }
+    if (!Array.isArray(parsed)) return [];
+    // Backend stores plan objects: [{id, label, tags}]
+    return parsed.map((item: Record<string, unknown>, i: number) => {
+      if (typeof item === 'string') {
+        return { id: String.fromCharCode(65 + i), label: item, tags: [] };
+      }
+      return {
+        id: (item.id as string) || String.fromCharCode(65 + i),
+        label: (item.label as string) || `方案 ${String.fromCharCode(65 + i)}`,
+        tags: Array.isArray(item.tags) ? (item.tags as string[]) : [],
+      };
+    });
+  } catch {
+    return [];
+  }
 }
 
-export function parseBudget(raw: string | null): string | null {
+/** Parse budget_estimate from backend. */
+export function parseBudget(raw: string | null): { low: number; high: number; items: { name: string; amount: number }[] } | null {
   if (!raw) return null;
-  try { return JSON.stringify(JSON.parse(raw), null, 2); } catch { return raw; }
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
 }
 
-export function buildPlans(imageUrls: string[]): PlanCard[] {
-  return imageUrls.length > 0
-    ? imageUrls.map((url, i) => ({
-        id: String.fromCharCode(65 + i),
-        label: `方案 ${String.fromCharCode(65 + i)}`,
-        imageUrl: url,
-        tags: [],
-      }))
-    : [];
+/** Get a fallback color for plan cards by index. */
+export function getPlanColor(index: number): string {
+  return FALLBACK_COLORS[index % FALLBACK_COLORS.length];
 }

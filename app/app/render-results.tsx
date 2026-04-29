@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react';
 import { View, Text, Pressable, ScrollView, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Colors } from '../src/theme/tokens';
+import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
 import { fetchRenderTask } from '../src/lib/api-renders';
 import type { RenderTask } from '../src/lib/api-types';
-import { FALLBACK_GRADIENTS, parseImageUrls, buildPlans } from './render-results.helpers';
-import { styles } from './render-results.styles';
+import { parsePlans, parseBudget, getPlanColor } from './render-results.helpers';
 
 export default function RenderResultsScreen() {
   const router = useRouter();
@@ -22,17 +21,16 @@ export default function RenderResultsScreen() {
     }).finally(() => setLoading(false));
   }, [task_id]);
 
-  const imageUrls = parseImageUrls(task?.result_image_urls ?? null);
-  const plans = buildPlans(imageUrls);
+  const plans = parsePlans(task?.result_image_urls ?? null);
+  const budget = parseBudget(task?.budget_estimate ?? null);
   const roomLabel = `${task?.room_type ?? '客厅'} · ${task?.style ?? '现代简约'}`;
-  const planCount = `${plans.length}套方案`;
 
   if (loading) {
     return (
       <SafeAreaView style={styles.safe} edges={['top']}>
-        <View style={styles.loadingWrap}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: Spacing.md }}>
           <ActivityIndicator size="large" color={Colors.primary} />
-          <Text style={styles.loadingText}>正在加载效果图…</Text>
+          <Text style={{ ...Typography.bodySm, color: Colors.muted }}>正在加载效果图…</Text>
         </View>
       </SafeAreaView>
     );
@@ -53,31 +51,21 @@ export default function RenderResultsScreen() {
 
         <View style={styles.meta}>
           <Text style={styles.metaRoom}>{roomLabel}</Text>
-          <Text style={styles.metaCount}>{planCount}</Text>
+          <Text style={styles.metaCount}>{plans.length}套方案</Text>
         </View>
 
         {plans.length > 0 ? (
           <View style={styles.grid}>
             {plans.map((plan, i) => (
-              <Pressable
-                key={plan.id}
-                style={[styles.planCard, selected === i && styles.planSelected]}
-                onPress={() => setSelected(i)}
-              >
-                <View style={[styles.planImg, { backgroundColor: FALLBACK_GRADIENTS[i % FALLBACK_GRADIENTS.length] }]}>
-                  <Text style={[styles.planBadge, selected === i && styles.planBadgeActive]}>
-                    {plan.id}
-                  </Text>
+              <Pressable key={plan.id} style={[styles.planCard, selected === i && styles.planSelected]} onPress={() => setSelected(i)}>
+                <View style={[styles.planImg, { backgroundColor: getPlanColor(i) }]}>
+                  <Text style={[styles.planBadge, selected === i && styles.planBadgeActive]}>{plan.id}</Text>
                   {selected === i && <View style={styles.planOverlay} />}
                 </View>
-                <Text style={[styles.planLabel, selected === i && { color: Colors.primary }]}>
-                  {plan.label}
-                </Text>
+                <Text style={[styles.planLabel, selected === i && { color: Colors.primary }]}>{plan.label}</Text>
                 {plan.tags.length > 0 && (
                   <View style={styles.planTags}>
-                    {plan.tags.map((tag) => (
-                      <Text key={tag} style={styles.planTag}>{tag}</Text>
-                    ))}
+                    {plan.tags.map((tag) => <Text key={tag} style={styles.planTag}>{tag}</Text>)}
                   </View>
                 )}
               </Pressable>
@@ -89,21 +77,21 @@ export default function RenderResultsScreen() {
           </View>
         )}
 
-        <Pressable style={styles.compareEntry} onPress={() => router.push('/render-detail')}>
-          <Text style={{ fontSize: 16 }}>🔲</Text>
-          <Text style={styles.compareText}>改造前 vs 改造后 对比</Text>
-          <Text style={styles.compareArrow}>›</Text>
-        </Pressable>
+        {budget && (
+          <View style={styles.budgetCard}>
+            <Text style={styles.budgetTitle}>💰 AI 预算估算</Text>
+            <Text style={styles.budgetRange}>¥{budget.low?.toLocaleString()} — ¥{budget.high?.toLocaleString()}</Text>
+            {budget.items?.map((item) => (
+              <View key={item.name} style={styles.budgetRow}>
+                <Text style={styles.budgetItemName}>{item.name}</Text>
+                <Text style={styles.budgetItemAmount}>¥{item.amount?.toLocaleString()}</Text>
+              </View>
+            ))}
+            <Text style={styles.budgetHint}>AI 生成，仅供参考</Text>
+          </View>
+        )}
 
         <View style={styles.actionList}>
-          <Pressable style={styles.actionItem} onPress={() => router.push('/render-detail')}>
-            <Text style={{ fontSize: 18 }}>💰</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.actionTitle}>这个风格要花多少钱？</Text>
-              <Text style={styles.actionSub}>AI预算估算</Text>
-            </View>
-            <Text style={styles.actionArrow}>›</Text>
-          </Pressable>
           <Pressable style={styles.actionItem} onPress={() => router.push('/render-detail')}>
             <Text style={{ fontSize: 18 }}>📋</Text>
             <View style={{ flex: 1 }}>
@@ -112,7 +100,7 @@ export default function RenderResultsScreen() {
             </View>
             <Text style={styles.actionArrow}>›</Text>
           </Pressable>
-          <Pressable style={styles.actionItem} onPress={() => router.push('/render-detail')}>
+          <Pressable style={styles.actionItem} onPress={() => router.push('/')}>
             <Text style={{ fontSize: 18 }}>🏠</Text>
             <View style={{ flex: 1 }}>
               <Text style={styles.actionTitle}>看同风格真实案例</Text>
@@ -139,3 +127,45 @@ export default function RenderResultsScreen() {
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: Colors.canvas },
+  scrollView: { flex: 1 },
+  navBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.base, paddingVertical: Spacing.md },
+  backBtn: { fontSize: 28, color: Colors.ink },
+  navTitle: { ...Typography.titleMd, color: Colors.ink },
+  shareBtn: { fontSize: 22, color: Colors.muted },
+  meta: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: Spacing.base, paddingBottom: Spacing.md },
+  metaRoom: { ...Typography.bodySm, color: Colors.ink, fontWeight: '500' },
+  metaCount: { ...Typography.bodySm, color: Colors.muted },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: Spacing.base, gap: Spacing.base },
+  planCard: { width: '47%', borderRadius: Rounded.md, overflow: 'hidden', borderWidth: 1.5, borderColor: 'transparent', backgroundColor: Colors.canvas },
+  planSelected: { borderColor: Colors.primary },
+  planImg: { height: 130, justifyContent: 'space-between', padding: Spacing.sm },
+  planBadge: { ...Typography.titleMd, color: Colors.muted, fontSize: 14, backgroundColor: Colors.canvas + '99', borderRadius: Rounded.full, width: 28, height: 28, textAlign: 'center', lineHeight: 28, alignSelf: 'flex-start' },
+  planBadgeActive: { color: Colors.primary, backgroundColor: Colors.canvas },
+  planOverlay: { position: 'absolute', bottom: 0, left: 0, right: 0, height: 40, backgroundColor: Colors.primary + '22' },
+  planLabel: { ...Typography.bodySm, color: Colors.ink, fontWeight: '500', paddingHorizontal: Spacing.sm, paddingTop: Spacing.sm },
+  planTags: { flexDirection: 'row', gap: 4, paddingHorizontal: Spacing.sm, paddingBottom: Spacing.sm, flexWrap: 'wrap' },
+  planTag: { ...Typography.badge, color: Colors.muted, fontSize: 10 },
+  budgetCard: { marginHorizontal: Spacing.base, marginTop: Spacing.lg, backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md, padding: Spacing.base },
+  budgetTitle: { ...Typography.titleSm, color: Colors.ink, fontSize: 14, marginBottom: Spacing.sm },
+  budgetRange: { ...Typography.bodySm, color: Colors.ink, fontWeight: '600', marginBottom: Spacing.sm },
+  budgetRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 2 },
+  budgetItemName: { ...Typography.badge, color: Colors.body },
+  budgetItemAmount: { ...Typography.badge, color: Colors.ink, fontWeight: '500' },
+  budgetHint: { ...Typography.badge, color: Colors.muted, marginTop: Spacing.sm },
+  actionList: { marginHorizontal: Spacing.base, marginTop: Spacing.lg, backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md, overflow: 'hidden' },
+  actionItem: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, padding: Spacing.base, borderBottomWidth: 1, borderBottomColor: Colors.hairlineSoft },
+  actionTitle: { ...Typography.bodySm, color: Colors.ink, fontWeight: '500' },
+  actionSub: { ...Typography.badge, color: Colors.muted },
+  actionArrow: { fontSize: 20, color: Colors.muted },
+  footerBtns: { flexDirection: 'row', gap: Spacing.sm, marginHorizontal: Spacing.base, marginTop: Spacing.xl },
+  secondaryBtn: { flex: 1, backgroundColor: Colors.canvas, borderRadius: Rounded.sm, borderWidth: 1, borderColor: Colors.ink, paddingVertical: Spacing.sm, alignItems: 'center' },
+  secondaryBtnText: { ...Typography.badge, color: Colors.ink },
+  primaryBtn: { flex: 1, backgroundColor: Colors.primary, borderRadius: Rounded.sm, paddingVertical: Spacing.sm, alignItems: 'center' },
+  primaryBtnText: { ...Typography.badge, color: Colors.onPrimary },
+  emptyCard: { marginHorizontal: Spacing.base, backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md, padding: Spacing.xl, alignItems: 'center' },
+  emptyText: { ...Typography.bodySm, color: Colors.muted },
+  spacer: { height: 40 },
+});
