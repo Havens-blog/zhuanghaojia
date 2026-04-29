@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { View, Text, Pressable, ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
+import { uploadQuote, fetchQuoteReview } from '../src/lib/api-quotes';
 
 const STEPS = [
   { text: '识别报价单文字内容', done: true },
@@ -14,12 +15,43 @@ const STEPS = [
 
 export default function QuoteAnalyzingScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ source_name?: string; raw_text?: string; project_id?: string }>();
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace('/quote-result');
-    }, 3000);
-    return () => clearTimeout(timer);
+    let ignore = false;
+
+    const run = async () => {
+      try {
+        const quote = await uploadQuote({
+          source_name: params.source_name,
+          raw_text: params.raw_text,
+          project_id: params.project_id ? Number(params.project_id) : undefined,
+        });
+
+        if (!quote || ignore) return;
+
+        // In dev mode the backend creates a review immediately.
+        // Poll briefly to fetch it, then navigate.
+        let reviewId: number | null = null;
+        for (let i = 0; i < 10; i++) {
+          const review = await fetchQuoteReview(quote.id);
+          if (review && !ignore) { reviewId = review.id; break; }
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+
+        if (!ignore && reviewId) {
+          router.replace({ pathname: '/quote-result', params: { review_id: String(reviewId) } });
+        } else if (!ignore) {
+          setError('审核超时，请稍后重试');
+        }
+      } catch {
+        if (!ignore) setError('分析失败，请重试');
+      }
+    };
+
+    run();
+    return () => { ignore = true; };
   }, [router]);
 
   return (
@@ -35,9 +67,20 @@ export default function QuoteAnalyzingScreen() {
 
         {/* Spinner card */}
         <View style={styles.spinnerCard}>
-          <ActivityIndicator size="large" color={Colors.primary} />
-          <Text style={styles.spinnerTitle}>AI 正在分析你的报价单</Text>
-          <Text style={styles.spinnerSub}>预计需要 15-30 秒</Text>
+          {error ? (
+            <>
+              <Text style={styles.errorTitle}>{error}</Text>
+              <Pressable style={styles.retryBtn} onPress={() => setError(null)}>
+                <Text style={styles.retryBtnText}>重试</Text>
+              </Pressable>
+            </>
+          ) : (
+            <>
+              <ActivityIndicator size="large" color={Colors.primary} />
+              <Text style={styles.spinnerTitle}>AI 正在分析你的报价单</Text>
+              <Text style={styles.spinnerSub}>预计需要 15-30 秒</Text>
+            </>
+          )}
         </View>
 
         {/* Progress steps */}
@@ -105,4 +148,11 @@ const styles = StyleSheet.create({
   },
   tipIcon: { fontSize: 16 },
   tipText: { ...Typography.bodySm, color: Colors.muted },
+  errorTitle: { ...Typography.titleMd, color: '#ff385c', marginTop: Spacing.lg },
+  retryBtn: {
+    marginTop: Spacing.md,
+    backgroundColor: Colors.primary, borderRadius: Rounded.sm,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
+  },
+  retryBtnText: { ...Typography.buttonMd, color: Colors.onPrimary },
 });

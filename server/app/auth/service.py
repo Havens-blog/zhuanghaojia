@@ -1,5 +1,7 @@
 """Auth service — business logic for authentication."""
 
+import random
+
 from datetime import datetime, timedelta, timezone
 
 from jose import jwt
@@ -32,7 +34,25 @@ async def get_or_create_user(db: AsyncSession, phone: str) -> User:
     return user
 
 
-def verify_sms_code(phone: str, code: str) -> bool:
-    """Verify SMS code. Stub implementation — always accepts '123456'."""
-    # TODO: Integrate Aliyun SMS verification
-    return code == "123456"
+async def send_dev_sms(phone: str) -> str:
+    """Generate and log a dev SMS code. Returns the code for testing."""
+    code = f"{random.randint(100000, 999999)}"
+    print(f"\n  [SMS DEV] 验证码: {code} → 手机号: {phone}\n")
+    try:
+        from app.core.redis import set_with_ttl
+        await set_with_ttl(f"sms:{phone}", code, ttl=300)
+    except Exception:
+        pass  # Redis optional in dev
+    return code
+
+
+async def verify_sms_code(phone: str, code: str) -> bool:
+    """Verify SMS code — checks Redis first, falls back to '123456'."""
+    try:
+        from app.core.redis import get_key
+        stored = await get_key(f"sms:{phone}")
+        if stored:
+            return stored == code
+    except Exception:
+        pass
+    return code == "123456"  # Fallback for dev without Redis

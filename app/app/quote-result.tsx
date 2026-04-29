@@ -1,20 +1,42 @@
+import { useState, useEffect } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet, Alert,
+  View, Text, Pressable, ScrollView, ActivityIndicator, StyleSheet, Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
-
-const ISSUES = [
-  { icon: '⚠', title: '水电改造单价偏高', desc: '报价 160元/m，市场均价 80-120元/m', tag: '溢价 33%', tagColor: '#ff385c' },
-  { icon: '⚠', title: '瓷砖铺贴人工费翻倍', desc: '报价 85元/㎡，市场均价 40-55元/㎡', tag: '溢价 55%', tagColor: '#ff385c' },
-  { icon: '⚠', title: '防水工程漏项', desc: '报价单未包含卫生间防水涂刷项目', tag: '漏项', tagColor: '#e07912' },
-  { icon: '⚠', title: '垃圾清运费未标注', desc: '装修垃圾清运费未在报价中体现', tag: '漏项', tagColor: '#e07912' },
-  { icon: '✓', title: '乳胶漆项目合理', desc: '立邦净味全效 35元/㎡，价格合理', tag: '正常', tagColor: '#008a05' },
-];
+import { fetchQuoteReview } from '../src/lib/api-quotes';
+import type { QuoteReview } from '../src/lib/api-types';
+import { deriveReviewData } from './quote-result.helpers';
 
 export default function QuoteResultScreen() {
   const router = useRouter();
+  const { review_id } = useLocalSearchParams<{ review_id?: string }>();
+  const [review, setReview] = useState<QuoteReview | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!review_id) { setLoading(false); return; }
+    let ignore = false;
+    fetchQuoteReview(Number(review_id)).then((data) => {
+      if (!ignore && data) setReview(data);
+      if (!ignore) setLoading(false);
+    });
+    return () => { ignore = true; };
+  }, [review_id]);
+
+  const { issues, score, scoreColor } = deriveReviewData(review);
+
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.safe} edges={['top']}>
+        <View style={styles.loadingWrap}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+          <Text style={styles.loadingText}>加载审核结果...</Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -31,23 +53,29 @@ export default function QuoteResultScreen() {
 
         {/* Health score */}
         <View style={styles.scoreCard}>
-          <Text style={styles.scoreNum}>62</Text>
+          <Text style={[styles.scoreNum, { color: scoreColor }]}>{score}</Text>
           <Text style={styles.scoreUnit}>/100</Text>
           <Text style={styles.scoreLabel}>报价健康度 · 建议优化</Text>
-          <View style={styles.scoreSummary}>
-            <Text style={styles.summaryText}>
-              报价总额 <Text style={styles.bold}>¥158,000</Text> · 建议预算 <Text style={styles.bold}>¥132,000</Text>
-            </Text>
-            <Text style={styles.savings}>优化后可节省约 ¥26,000</Text>
-          </View>
+          {review?.suggested_total != null && (
+            <View style={styles.scoreSummary}>
+              <Text style={styles.summaryText}>
+                建议预算 <Text style={styles.bold}>¥{review.suggested_total.toLocaleString()}</Text>
+              </Text>
+              {review.savings_estimate != null && (
+                <Text style={styles.savings}>优化后可节省约 ¥{review.savings_estimate.toLocaleString()}</Text>
+              )}
+            </View>
+          )}
         </View>
 
         {/* Issues */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>⚠ 发现 5 个问题</Text>
+          <Text style={styles.sectionTitle}>
+            {issues.length > 0 ? `⚠ 发现 ${issues.length} 个问题` : '✓ 未发现问题'}
+          </Text>
         </View>
         <View style={styles.issuesCard}>
-          {ISSUES.map((item, i) => (
+          {issues.map((item, i) => (
             <View key={i} style={[styles.issueItem, i > 0 && styles.issueBorder]}>
               <Text style={[styles.issueIcon, { color: item.tagColor }]}>{item.icon}</Text>
               <View style={{ flex: 1, gap: 2 }}>
@@ -96,6 +124,8 @@ export default function QuoteResultScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.canvas },
   scrollView: { flex: 1 },
+  loadingWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: Spacing.md },
+  loadingText: { ...Typography.bodySm, color: Colors.muted },
   navBar: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingHorizontal: Spacing.base, paddingVertical: Spacing.md,
@@ -108,7 +138,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md,
     padding: Spacing.xl,
   },
-  scoreNum: { ...Typography.displayXl, color: '#e07912', fontSize: 56, fontWeight: '700' },
+  scoreNum: { ...Typography.displayXl, fontSize: 56, fontWeight: '700' },
   scoreUnit: { ...Typography.titleMd, color: Colors.muted, marginTop: -8 },
   scoreLabel: { ...Typography.bodySm, color: Colors.body, marginTop: Spacing.xs },
   scoreSummary: { alignItems: 'center', marginTop: Spacing.md, gap: 4 },

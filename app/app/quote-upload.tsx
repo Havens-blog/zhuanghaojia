@@ -1,17 +1,37 @@
+import { useState, useEffect } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet,
+  View, Text, Pressable, ScrollView, ActivityIndicator, StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded, Shadows } from '../src/theme/tokens';
+import { fetchUserQuotes } from '../src/lib/api-quotes';
+import type { Quote } from '../src/lib/api-types';
 
-const RECENT = [
-  { id: '1', badge: '风险', color: '#ff385c', title: '李工长报价单', meta: '3天前 · 发现4个问题' },
-  { id: '2', badge: '正常', color: '#008a05', title: '张师傅水电报价', meta: '1周前 · 整体合理' },
-];
+function formatTimeAgo(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  const days = Math.floor(diff / 86400000);
+  if (days < 1) return '今天';
+  if (days < 7) return `${days}天前`;
+  if (days < 30) return `${Math.floor(days / 7)}周前`;
+  return `${Math.floor(days / 30)}月前`;
+}
 
 export default function QuoteUploadScreen() {
   const router = useRouter();
+  const [recent, setRecent] = useState<Quote[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let ignore = false;
+    fetchUserQuotes().then((res) => {
+      if (!ignore) {
+        setRecent(res.items.slice(0, 10));
+        setLoading(false);
+      }
+    });
+    return () => { ignore = true; };
+  }, []);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -73,14 +93,18 @@ export default function QuoteUploadScreen() {
 
         {/* Recent */}
         <Text style={styles.sectionTitle}>最近审核</Text>
-        {RECENT.map((item) => (
+        {loading && <ActivityIndicator color={Colors.primary} style={{ marginVertical: 16 }} />}
+        {!loading && recent.length === 0 && (
+          <Text style={styles.emptyText}>暂无审核记录</Text>
+        )}
+        {recent.map((item) => (
           <Pressable key={item.id} style={styles.recentItem} onPress={() => router.push('/quote-result')}>
-            <View style={[styles.recentBadge, { backgroundColor: `${item.color}15` }]}>
-              <Text style={[styles.recentBadgeText, { color: item.color }]}>{item.badge}</Text>
+            <View style={[styles.recentBadge, { backgroundColor: '#008a0515' }]}>
+              <Text style={[styles.recentBadgeText, { color: '#008a05' }]}>{'报价'}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.recentTitle}>{item.title}</Text>
-              <Text style={styles.recentMeta}>{item.meta}</Text>
+              <Text style={styles.recentTitle}>{item.source_name || '未命名报价单'}</Text>
+              <Text style={styles.recentMeta}>{formatTimeAgo(item.created_at)}</Text>
             </View>
             <Text style={styles.recentArrow}>›</Text>
           </Pressable>
@@ -152,5 +176,6 @@ const styles = StyleSheet.create({
   recentTitle: { ...Typography.bodySm, color: Colors.ink, fontWeight: '500' },
   recentMeta: { ...Typography.badge, color: Colors.muted, marginTop: 2 },
   recentArrow: { fontSize: 20, color: Colors.muted },
+  emptyText: { ...Typography.bodySm, color: Colors.muted, paddingHorizontal: Spacing.base, paddingVertical: Spacing.md },
   spacer: { height: 40 },
 });

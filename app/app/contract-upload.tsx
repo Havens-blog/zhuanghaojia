@@ -32,7 +32,7 @@ export default function ContractUploadScreen() {
           上传装修合同，AI自动标注霸王条款、缺失保障和风险点
         </Text>
 
-        <Pressable style={styles.uploadArea} onPress={() => router.push('/contract-result')}>
+        <Pressable style={styles.uploadArea} onPress={() => router.push('/contract-result?review_id=1')}>
           <Text style={styles.uploadIcon}>📋</Text>
           <Text style={styles.uploadTitle}>上传装修合同</Text>
           <Text style={styles.uploadSub}>支持 PDF / 拍照 / 图片格式</Text>

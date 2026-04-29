@@ -17,14 +17,14 @@ router = APIRouter()
 
 @router.post("/sms", status_code=200)
 async def send_sms_code(data: SmsCodeRequest, settings: AppSettings):
-    """Send SMS verification code. Stub — returns success."""
-    # TODO: Integrate Aliyun SMS service
-    return {"message": "验证码已发送"}
+    """Send SMS verification code. Dev: logs to console."""
+    code = await auth_service.send_dev_sms(data.phone)
+    return {"message": "验证码已发送", "hint": code if settings.debug else None}
 
 
 @router.post("/login", response_model=TokenResponse)
 async def login(data: LoginRequest, db: DBSession, settings: AppSettings):
-    if not auth_service.verify_sms_code(data.phone, data.code):
+    if not await auth_service.verify_sms_code(data.phone, data.code):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="验证码错误",

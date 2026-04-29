@@ -1,10 +1,13 @@
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useState, useEffect } from 'react';
 import { Colors, Typography, Spacing, Rounded, Shadows } from '../../src/theme/tokens';
 import { PositiveBanner } from '../../src/components/home/positive-banner';
 import { ProUpgradeBar } from '../../src/components/home/pro-upgrade-bar';
 import { SectionHeader } from '../../src/components/shared/section-header';
+import { fetchCases } from '../../src/lib/api-cases';
+import type { CaseListItem } from '../../src/lib/api-types';
 
 const QUICK_TOOLS = [
   { key: 'quote', icon: '📋', label: '报价审核', route: '/quote-upload' as const },
@@ -14,14 +17,23 @@ const QUICK_TOOLS = [
   { key: 'enterprise', icon: '🏢', label: '装企查询', route: '/enterprise' as const },
 ] as const;
 
-const CASES = [
-  { id: '1', style: '现代简约', title: '朝阳区 90㎡ 三居室', rating: '4.92', price: '12.8万', c: '#f8e8e0' },
-  { id: '2', style: '日式原木', title: '海淀区 75㎡ 二居室', rating: '4.87', price: '9.6万', c: '#e8f0e4' },
-  { id: '3', style: '轻奢', title: '望京 89㎡ 三居室', rating: '4.91', price: '15.2万', c: '#e8e4f0' },
-];
+const STYLE_COLORS: Record<string, string> = {
+  '现代简约': '#f8e8e0', '日式原木': '#e8f0e4', '新中式': '#f0e8d8',
+  '轻奢': '#e8e4f0', '北欧': '#e4eef0', '法式': '#f0ece4',
+  '工业风': '#e8e4e0', '极简白': '#f4f4f4',
+};
 
 export default function HomeScreen() {
   const router = useRouter();
+  const [cases, setCases] = useState<CaseListItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchCases({ limit: 5 }).then((res) => {
+      setCases(res.items);
+      setLoading(false);
+    });
+  }, []);
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -88,10 +100,15 @@ export default function HomeScreen() {
         </View>
 
         <SectionHeader title="热门案例" actionText="查看全部 ›" />
+        {loading ? (
+          <ActivityIndicator style={{ marginVertical: 32 }} color={Colors.primary} />
+        ) : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.caseScroll}>
-          {CASES.map((c) => (
-            <Pressable key={c.id} style={styles.caseCard} onPress={() => router.push('/case-detail')}>
-              <View style={[styles.caseImg, { backgroundColor: c.c }]}>
+          {cases.map((c) => {
+            const color = STYLE_COLORS[c.style] || '#f4f4f4';
+            return (
+            <Pressable key={c.id} style={styles.caseCard} onPress={() => router.push({ pathname: '/case-detail', params: { id: c.id } })}>
+              <View style={[styles.caseImg, { backgroundColor: color }]}>
                 <Text style={{ fontSize: 28 }}>🏠</Text>
                 <View style={styles.caseStyleBadge}>
                   <Text style={styles.caseStyleText}>{c.style}</Text>
@@ -99,13 +116,15 @@ export default function HomeScreen() {
               </View>
               <View style={styles.caseBody}>
                 <Text style={styles.caseTitle}>{c.title}</Text>
-                <Text style={styles.caseRating}>⭐ {c.rating}</Text>
-                <Text style={styles.casePrice}>{c.price} 全包</Text>
+                <Text style={styles.caseRating}>⭐ {c.rating?.toFixed(2) ?? '-'}</Text>
+                <Text style={styles.casePrice}>{(c.total_cost / 10000).toFixed(1)}万 {c.contract_type === 'full' ? '全包' : '半包'}</Text>
                 <Text style={styles.caseAction}>生成我家同款 ›</Text>
               </View>
             </Pressable>
-          ))}
+            );
+          })}
         </ScrollView>
+        )}
 
         <ProUpgradeBar />
         <View style={styles.spacer} />

@@ -1,0 +1,42 @@
+"""Quote and QuoteReview schemas."""
+
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class QuoteUpload(BaseModel):
+    source_name: str | None = None
+    total_amount: float | None = None
+    raw_text: str | None = None
+    project_id: int | None = None
+
+
+class QuoteRead(BaseModel):
+    id: int
+    user_id: int
+    project_id: int | None
+    source_name: str | None
+    total_amount: float | None
+    file_url: str | None
+    structured_data: str | None
+    created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class QuoteReviewRead(BaseModel):
+    id: int
+    quote_id: int
+    health_score: int
+    total_issues: int
+    issues_data: str | None
+    suggested_total: float | None
+    savings_estimate: float | None
+    status: str
+    created_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+
+
+class QuoteListResponse(BaseModel):
+    items: list[QuoteRead]
+    total: int

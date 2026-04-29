@@ -1,17 +1,31 @@
 """Render router — AI render task management."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+
+from app.auth.dependencies import CurrentUser, DBSession
+from app.render import service as render_service
+from app.render.schemas import RenderTaskCreate, RenderTaskRead, RenderTaskList
 
 router = APIRouter()
 
 
-@router.post("/tasks")
-async def create_render_task():
-    """Create a new AI render task."""
-    return {"message": "TODO: implement render task creation"}
+@router.post("/tasks", response_model=RenderTaskRead, status_code=201)
+async def create_render_task(data: RenderTaskCreate, user: CurrentUser, db: DBSession):
+    task = await render_service.create_task(db, user.id, data)
+    # Dev mode: process immediately
+    task = await render_service.process_task(db, task.id)
+    return await render_service.get_task(db, task.id, user.id)
 
 
-@router.get("/tasks/{task_id}")
-async def get_render_task(task_id: int):
-    """Get render task status and results."""
-    return {"message": "TODO: implement render task query", "task_id": task_id}
+@router.get("/tasks/{task_id}", response_model=RenderTaskRead)
+async def get_render_task(task_id: int, user: CurrentUser, db: DBSession):
+    task = await render_service.get_task(db, task_id, user.id)
+    if not task:
+        raise HTTPException(status_code=404, detail="渲染任务不存在")
+    return task
+
+
+@router.get("/tasks", response_model=RenderTaskList)
+async def list_render_tasks(user: CurrentUser, db: DBSession, project_id: int | None = None):
+    items = await render_service.list_tasks(db, user.id, project_id)
+    return RenderTaskList(items=items, total=len(items))
