@@ -1,11 +1,11 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { View, Text, Pressable, ScrollView, Alert, ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
 import { fetchRenderTask } from '../src/lib/api-renders';
 import type { RenderTask } from '../src/lib/api-types';
-import { parsePlans, parseBudget, getPlanColor } from './render-results.helpers';
+import { Colors, Rounded, Spacing, Typography } from '../src/theme/tokens';
+import { getPlanColor, parseBudget, parsePlans } from './render-results.helpers';
 
 export default function RenderResultsScreen() {
   const router = useRouter();
