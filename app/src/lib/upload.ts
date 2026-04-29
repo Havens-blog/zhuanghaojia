@@ -39,7 +39,7 @@ export async function uploadFile(
   fieldName: string = 'file',
   extraFields?: Record<string, string>,
 ): Promise<Response> {
-  const { useAuthStore } = require('./stores') as typeof import('./stores');
+  const { useAuthStore } = require('../stores') as typeof import('../stores');
   const token = useAuthStore.getState().token;
 
   const formData = new FormData();
@@ -52,7 +52,7 @@ export async function uploadFile(
     }
   }
 
-  const baseUrl = __DEV__ ? 'http://localhost:8000' : 'https://api.zhuanghaojia.com';
+  const baseUrl = __DEV__ ? 'http://localhost:8000' : 'http://47.83.129.89';
 
   return fetch(`${baseUrl}${path}`, {
     method: 'POST',
