@@ -4,7 +4,7 @@ import { useAuthStore } from '../stores';
 
 const BASE_URL = __DEV__
   ? 'http://localhost:8000'
-  : 'http://47.83.129.89/api';
+  : 'http://47.83.129.89';
 
 interface ApiResponse<T> {
   data: T | null;
