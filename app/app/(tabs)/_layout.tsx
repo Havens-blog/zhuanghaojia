@@ -2,7 +2,7 @@ import { Tabs } from 'expo-router';
 import { Colors, Spacing } from '../../src/theme/tokens';
 
 const TAB_CONFIG = [
-  { name: 'index', title: '首页', icon: 'home' as const },
+  { name: 'index', title: '效果图', icon: 'color-palette' as const },
   { name: 'review', title: '审核', icon: 'document-text' as const },
   { name: 'construction', title: '施工', icon: 'construct' as const },
   { name: 'custom', title: '定制', icon: 'grid' as const },
@@ -36,11 +36,12 @@ export default function TabLayout() {
           name={tab.name}
           options={{
             title: tab.title,
-            tabBarIcon: ({ focused, size }) => {
+            tabBarIcon: ({ focused }) => {
               const Icon = require('@expo/vector-icons').Ionicons;
+              const iconName = focused ? tab.icon : `${tab.icon}-outline`;
               return (
                 <Icon
-                  name={focused ? tab.icon : `${tab.icon}-outline`}
+                  name={iconName}
                   size={22}
                   color={focused ? Colors.primary : Colors.muted}
                 />
