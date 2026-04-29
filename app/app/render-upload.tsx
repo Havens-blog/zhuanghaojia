@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import {
-  View, Text, Pressable, ScrollView, StyleSheet, Alert,
+  View, Text, Pressable, ScrollView, StyleSheet, Alert, Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Colors, Typography, Spacing, Rounded } from '../src/theme/tokens';
 import { useRenderFlowStore } from '../src/stores';
+import { pickImage } from '../src/lib/upload';
+import type { PickResult } from '../src/lib/upload';
 
 const ROOMS = [
   { icon: '🏢', name: '客厅' },
@@ -20,8 +22,22 @@ const ROOMS = [
 
 export default function RenderUploadScreen() {
   const router = useRouter();
-  const { setRoomType } = useRenderFlowStore();
+  const { setRoomType, setPhotoUris } = useRenderFlowStore();
   const [selectedRoom, setSelectedRoom] = useState('客厅');
+  const [photos, setPhotos] = useState<string[]>([]);
+
+  const handlePick = async (source: 'camera' | 'library' = 'library') => {
+    const result = await pickImage(source);
+    if (result) {
+      setPhotos((prev) => [...prev, result.uri]);
+    }
+  };
+
+  const handleNext = () => {
+    setRoomType(selectedRoom);
+    setPhotoUris(photos);
+    router.push('/render-style');
+  };
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -70,12 +86,23 @@ export default function RenderUploadScreen() {
 
         {/* Upload area */}
         <Text style={styles.sectionTitle}>上传房间照片</Text>
-        <Pressable style={styles.uploadArea}>
-          <View style={styles.uploadPreview}>
-            <Text style={styles.uploadIcon}>📷</Text>
-            <Text style={styles.uploadText}>拍照或上传房间照片</Text>
-          </View>
-        </Pressable>
+        <View style={styles.uploadActions}>
+          <Pressable style={styles.uploadBtn} onPress={() => handlePick('camera')}>
+            <Text style={styles.uploadBtnIcon}>📷</Text>
+            <Text style={styles.uploadBtnLabel}>拍照</Text>
+          </Pressable>
+          <Pressable style={styles.uploadBtn} onPress={() => handlePick('library')}>
+            <Text style={styles.uploadBtnIcon}>🖼️</Text>
+            <Text style={styles.uploadBtnLabel}>相册</Text>
+          </Pressable>
+        </View>
+        {photos.length > 0 && (
+          <ScrollView horizontal style={styles.photoScroll} contentContainerStyle={styles.photoRow}>
+            {photos.map((uri, i) => (
+              <Image key={i} source={{ uri }} style={styles.photoThumb} />
+            ))}
+          </ScrollView>
+        )}
         <View style={styles.tipsRow}>
           <Text style={styles.tipGood}>✓ 空房间效果最佳</Text>
           <Text style={styles.tipGood}>✓ 正面拍摄，光线充足</Text>
@@ -112,10 +139,7 @@ export default function RenderUploadScreen() {
         {/* CTA */}
         <Pressable
           style={styles.primaryBtn}
-          onPress={() => {
-            setRoomType(selectedRoom);
-            router.push('/render-style');
-          }}
+          onPress={handleNext}
         >
           <Text style={styles.primaryBtnText}>下一步：选择风格 ›</Text>
         </Pressable>
@@ -170,6 +194,13 @@ const styles = StyleSheet.create({
   roomIcon: { fontSize: 22 },
   roomName: { ...Typography.badge, color: Colors.body },
   uploadArea: { marginHorizontal: Spacing.base },
+  uploadActions: { flexDirection: 'row', gap: Spacing.md, marginHorizontal: Spacing.base },
+  uploadBtn: { flex: 1, backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md, paddingVertical: Spacing.lg, alignItems: 'center', gap: Spacing.xs },
+  uploadBtnIcon: { fontSize: 28 },
+  uploadBtnLabel: { ...Typography.bodySm, color: Colors.ink },
+  photoScroll: { marginHorizontal: Spacing.base, marginTop: Spacing.sm },
+  photoRow: { gap: Spacing.sm },
+  photoThumb: { width: 80, height: 60, borderRadius: Rounded.sm },
   uploadPreview: {
     backgroundColor: Colors.surfaceSoft, borderRadius: Rounded.md,
     height: 180, justifyContent: 'center', alignItems: 'center', gap: Spacing.sm,

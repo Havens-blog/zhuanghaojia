@@ -6,6 +6,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Rounded, Spacing, Typography } from '../src/theme/tokens';
+import { pickImage } from '../src/lib/upload';
 
 const DIMENSIONS = [
   { icon: '⚠', title: '霸王条款识别', desc: '单方面免责、违约金不对等等' },
@@ -34,16 +35,9 @@ export default function ContractUploadScreen() {
           上传装修合同，AI自动标注霸王条款、缺失保障和风险点
         </Text>
 
-        <Pressable style={styles.uploadArea} onPress={() => {
-          if (Platform.OS === 'web') {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'image/*,.pdf,.doc,.docx';
-            input.onchange = (e: any) => {
-              if (e.target.files?.[0]) router.push('/contract-result?review_id=1');
-            };
-            input.click();
-          } else {
+        <Pressable style={styles.uploadArea} onPress={async () => {
+          const result = await pickImage('library');
+          if (result) {
             router.push('/contract-result?review_id=1');
           }
         }}>
