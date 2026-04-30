@@ -1,13 +1,17 @@
 import { Stack } from 'expo-router';
-import * as Sentry from '@sentry/react-native';
 
 const SENTRY_DSN = process.env.EXPO_PUBLIC_SENTRY_DSN || '';
 
 if (SENTRY_DSN) {
-  Sentry.init({
-    dsn: SENTRY_DSN,
-    tracesSampleRate: 0.1,
-  });
+  try {
+    const Sentry = require('@sentry/react-native');
+    Sentry.init({
+      dsn: SENTRY_DSN,
+      tracesSampleRate: 0.1,
+    });
+  } catch {
+    // Sentry not installed — skip initialization
+  }
 }
 
 export default function RootLayout() {
