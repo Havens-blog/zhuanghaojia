@@ -10,6 +10,8 @@ from app.auth.schemas import (
     TokenResponse,
     UserRead,
     UserUpdate,
+    UsageSummary,
+    UsageItem,
 )
 
 router = APIRouter()
@@ -47,3 +49,44 @@ async def update_me(data: UserUpdate, current_user: CurrentUser, db: DBSession):
     await db.commit()
     await db.refresh(current_user)
     return UserRead.model_validate(current_user)
+
+
+@router.get("/usage", response_model=UsageSummary)
+async def get_usage(current_user: CurrentUser, db: DBSession):
+    from app.core.usage import get_usage_counts
+    counts = await get_usage_counts(db, current_user.id)
+    is_pro = current_user.membership == "pro"
+    limits = {"render": 3, "quote_review": 3, "inspection": 5}
+    return UsageSummary(
+        membership=current_user.membership,
+        render=UsageItem(
+            used=counts["render"],
+            limit=None if is_pro else limits["render"],
+        ),
+        quote_review=UsageItem(
+            used=counts["quote_review"],
+            limit=None if is_pro else limits["quote_review"],
+        ),
+        inspection=UsageItem(
+            used=counts["inspection"],
+            limit=None if is_pro else limits["inspection"],
+        ),
+    )
+
+
+@router.get("/membership")
+async def get_membership_status(current_user: CurrentUser):
+    from app.core.membership import get_tier, get_upgrade_options
+    tier = get_tier(current_user.membership)
+    return {
+        "membership": current_user.membership,
+        "label": tier.label,
+        "expires_at": current_user.membership_expires_at.isoformat() if current_user.membership_expires_at else None,
+        "features": {
+            "contract_review": tier.contract_review,
+            "full_house_render": tier.full_house_render,
+            "detailed_analysis": tier.detailed_analysis,
+            "professional_inspection": tier.professional_inspection,
+        },
+        "upgrade_options": get_upgrade_options(),
+    }

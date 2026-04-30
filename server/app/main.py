@@ -43,6 +43,9 @@ def create_app() -> FastAPI:
     from app.contract.router import router as contract_router
     from app.enterprise.router import router as enterprise_router
     from app.payment.router import router as payment_router
+    from app.inspection.router import router as inspection_router
+    from app.correction.router import router as correction_router
+    from app.budget.router import router as budget_router
 
     app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
     app.include_router(render_router, prefix="/api/render", tags=["render"])
@@ -53,6 +56,45 @@ def create_app() -> FastAPI:
     app.include_router(project_router, prefix="/api/projects", tags=["projects"])
     app.include_router(enterprise_router, prefix="/api/enterprises", tags=["enterprises"])
     app.include_router(payment_router, prefix="/api/payments", tags=["payments"])
+    app.include_router(inspection_router, prefix="/api/inspections", tags=["inspections"])
+    app.include_router(correction_router, prefix="/api/materials", tags=["corrections"])
+    app.include_router(budget_router, prefix="/api/projects/{project_id}/budget", tags=["budget"])
+
+    from fastapi import WebSocket, WebSocketDisconnect
+    import asyncio
+    import json as _json
+
+    @app.websocket("/ws/render/{task_id}")
+    async def ws_render_progress(websocket: WebSocket, task_id: int):
+        await websocket.accept()
+        try:
+            from app.database import async_session
+            from app.render.models import RenderTask
+            from sqlalchemy import select
+
+            for _ in range(60):
+                async with async_session() as db:
+                    result = await db.execute(
+                        select(RenderTask).where(RenderTask.id == task_id)
+                    )
+                    task = result.scalar_one_or_none()
+
+                if not task:
+                    await websocket.send_json({"error": "任务不存在"})
+                    break
+
+                await websocket.send_json({
+                    "task_id": task.id,
+                    "status": task.status,
+                    "progress": task.progress,
+                })
+
+                if task.status in ("done", "failed"):
+                    break
+
+                await asyncio.sleep(2)
+        except WebSocketDisconnect:
+            pass
 
     @app.get("/health")
     async def health():

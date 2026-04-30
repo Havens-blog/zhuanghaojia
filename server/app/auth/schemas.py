@@ -35,3 +35,15 @@ class UserRead(BaseModel):
 class UserUpdate(BaseModel):
     nickname: str | None = Field(default=None, min_length=1, max_length=50)
     avatar_url: str | None = None
+
+
+class UsageItem(BaseModel):
+    used: int
+    limit: int | None = None
+
+
+class UsageSummary(BaseModel):
+    membership: str
+    render: UsageItem
+    quote_review: UsageItem
+    inspection: UsageItem

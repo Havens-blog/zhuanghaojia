@@ -81,3 +81,39 @@ async def get_review(db: AsyncSession, review_id: int, user_id: int) -> QuoteRev
         select(QuoteReview).where(QuoteReview.id == review_id, QuoteReview.user_id == user_id)
     )
     return result.scalar_one_or_none()
+
+
+async def compare_quotes(
+    db: AsyncSession, quote_ids: list[int], user_id: int,
+) -> tuple[list[dict], int | None]:
+    items = []
+    best_id = None
+    best_score = -1
+
+    for qid in quote_ids:
+        quote = await db.get(Quote, qid)
+        if not quote or quote.user_id != user_id:
+            continue
+        review_result = await db.execute(
+            select(QuoteReview).where(QuoteReview.quote_id == qid)
+            .order_by(QuoteReview.created_at.desc()).limit(1)
+        )
+        review = review_result.scalar_one_or_none()
+
+        item = {
+            "quote_id": qid,
+            "source_name": quote.source_name,
+            "total_amount": quote.total_amount,
+            "health_score": review.health_score if review else None,
+            "total_issues": review.total_issues if review else None,
+            "suggested_total": review.suggested_total if review else None,
+            "savings_estimate": review.savings_estimate if review else None,
+        }
+        items.append(item)
+
+        score = review.health_score if review else 0
+        if score > best_score:
+            best_score = score
+            best_id = qid
+
+    return items, best_id

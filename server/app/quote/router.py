@@ -3,11 +3,15 @@
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, UploadFile, File, Depends
+from fastapi.responses import JSONResponse
 
 from app.auth.dependencies import CurrentUser, DBSession
 from app.auth.models import User
 from app.quote import service as quote_service
-from app.quote.schemas import QuoteUpload, QuoteRead, QuoteReviewRead, QuoteListResponse
+from app.quote.schemas import (
+    QuoteUpload, QuoteRead, QuoteReviewRead, QuoteListResponse,
+    QuoteCompareRequest, QuoteCompareResponse,
+)
 from app.core.usage import check_quote_limit
 
 router = APIRouter()
@@ -51,3 +55,31 @@ async def get_review(review_id: int, user: CurrentUser, db: DBSession):
 async def list_user_quotes(user: CurrentUser, db: DBSession, limit: int = 10, offset: int = 0):
     items, total = await quote_service.list_user_quotes(db, user.id, limit, offset)
     return QuoteListResponse(items=items, total=total)
+
+
+@router.post("/compare", response_model=QuoteCompareResponse)
+async def compare_quotes(data: QuoteCompareRequest, user: CurrentUser, db: DBSession):
+    items, recommended_id = await quote_service.compare_quotes(db, data.quote_ids, user.id)
+    return QuoteCompareResponse(items=items, recommended_id=recommended_id)
+
+
+@router.post("/compare/export")
+async def export_comparison(
+    data: QuoteCompareRequest, user: CurrentUser, db: DBSession,
+):
+    """Export comparison report as structured JSON (suitable for PDF/image generation on frontend)."""
+    items, recommended_id = await quote_service.compare_quotes(db, data.quote_ids, user.id)
+    if not items:
+        raise HTTPException(status_code=400, detail="无法生成对比报告，请确保至少选择2份报价")
+
+    report = {
+        "title": "报价对比报告",
+        "quotes": items,
+        "recommended_quote_id": recommended_id,
+        "summary": {
+            "count": len(items),
+            "lowest": min(i["total_amount"] for i in items if i["total_amount"]),
+            "highest": max(i["total_amount"] for i in items if i["total_amount"]),
+        },
+    }
+    return JSONResponse(content=report)

@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException, UploadFile, File
 
 from app.auth.dependencies import CurrentUser, DBSession
 from app.contract import service as contract_service
-from app.contract.schemas import ContractRead, ContractReviewRead
+from app.contract.schemas import ContractRead, ContractReviewRead, ContractListResponse
 
 router = APIRouter()
 
@@ -32,3 +32,9 @@ async def get_review(review_id: int, user: CurrentUser, db: DBSession):
     if not review:
         raise HTTPException(status_code=404, detail="合同审查结果不存在")
     return review
+
+
+@router.get("/", response_model=ContractListResponse)
+async def list_contracts(user: CurrentUser, db: DBSession, limit: int = 10, offset: int = 0):
+    items, total = await contract_service.list_contracts(db, user.id, limit, offset)
+    return ContractListResponse(items=items, total=total)

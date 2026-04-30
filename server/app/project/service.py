@@ -57,3 +57,12 @@ async def create_room(db: AsyncSession, project_id: int, data: RoomCreate) -> Ro
     await db.commit()
     await db.refresh(room)
     return room
+
+
+async def get_project_with_rooms(db: AsyncSession, project_id: int, user_id: int) -> Project | None:
+    result = await db.execute(
+        select(Project).options(selectinload(Project.rooms))
+        .where(Project.id == project_id, Project.user_id == user_id)
+        .execution_options(populate_existing=True)
+    )
+    return result.scalar_one_or_none()

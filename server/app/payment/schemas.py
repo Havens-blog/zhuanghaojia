@@ -24,3 +24,11 @@ class PaymentRead(BaseModel):
     created_at: datetime
     completed_at: datetime | None
     model_config = ConfigDict(from_attributes=True)
+
+
+class InspectionBookingRead(BaseModel):
+    id: int
+    status: str
+    amount: float
+    message: str
+    payment_id: int

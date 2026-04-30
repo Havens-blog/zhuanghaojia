@@ -63,3 +63,29 @@ class ProjectRead(BaseModel):
 class ProjectList(BaseModel):
     items: list[ProjectRead]
     total: int
+
+
+class StageUpdate(BaseModel):
+    status: str = Field(pattern=r"^(pending|in_progress|completed)$")
+    notes: str | None = None
+
+
+class StageRead(BaseModel):
+    id: int
+    stage_key: str
+    stage_name: str
+    status: str
+    payment_ratio: float
+    notes: str | None
+    started_at: str | None
+    completed_at: str | None
+
+
+class ProgressSummary(BaseModel):
+    total_stages: int
+    completed: int
+    in_progress: int
+    progress_pct: int
+    current_stage: str | None
+    stages: list[StageRead]
+    payment_reminder: dict | None = None

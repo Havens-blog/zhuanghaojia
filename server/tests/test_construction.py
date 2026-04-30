@@ -74,3 +74,69 @@ class TestProgressSummary:
             assert "name" in stage
             assert "key" in stage
             assert "status" in stage
+
+
+class TestProgressAPI:
+    async def test_create_project_and_get_progress(self, auth_client):
+        resp = await auth_client.post(
+            "/api/projects/",
+            json={"title": "我的装修", "area": 90, "budget_total": 150000},
+        )
+        assert resp.status_code == 201
+        pid = resp.json()["id"]
+
+        resp = await auth_client.get(f"/api/projects/{pid}/progress")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["total_stages"] == 7
+        assert data["completed"] == 0
+        assert len(data["stages"]) == 7
+
+    async def test_update_stage_status(self, auth_client):
+        resp = await auth_client.post(
+            "/api/projects/",
+            json={"title": "我的装修2", "area": 80},
+        )
+        pid = resp.json()["id"]
+        await auth_client.get(f"/api/projects/{pid}/progress")
+
+        resp = await auth_client.put(
+            f"/api/projects/{pid}/stages/demolition",
+            json={"status": "completed", "notes": "拆除完成"},
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["completed"] == 1
+        stage = next(s for s in data["stages"] if s["stage_key"] == "demolition")
+        assert stage["status"] == "completed"
+        assert stage["notes"] == "拆除完成"
+
+    async def test_update_nonexistent_stage_returns_404(self, auth_client):
+        resp = await auth_client.post(
+            "/api/projects/",
+            json={"title": "测试项目", "area": 60},
+        )
+        pid = resp.json()["id"]
+        await auth_client.get(f"/api/projects/{pid}/progress")
+
+        resp = await auth_client.put(
+            f"/api/projects/{pid}/stages/nonexistent",
+            json={"status": "completed"},
+        )
+        assert resp.status_code == 404
+
+    async def test_add_room_to_project(self, auth_client):
+        resp = await auth_client.post(
+            "/api/projects/",
+            json={"title": "RoomTest", "area": 100},
+        )
+        pid = resp.json()["id"]
+
+        resp = await auth_client.post(
+            f"/api/projects/{pid}/rooms",
+            json={"room_type": "living_room", "name": "Living", "area": 30},
+        )
+        assert resp.status_code == 201
+        data = resp.json()
+        assert len(data["rooms"]) >= 1
+        assert any(r["name"] == "Living" for r in data["rooms"])

@@ -40,3 +40,22 @@ class QuoteReviewRead(BaseModel):
 class QuoteListResponse(BaseModel):
     items: list[QuoteRead]
     total: int
+
+
+class QuoteCompareRequest(BaseModel):
+    quote_ids: list[int] = Field(min_length=2, max_length=5)
+
+
+class QuoteCompareItem(BaseModel):
+    quote_id: int
+    source_name: str | None
+    total_amount: float | None
+    health_score: int | None
+    total_issues: int | None
+    suggested_total: float | None
+    savings_estimate: float | None
+
+
+class QuoteCompareResponse(BaseModel):
+    items: list[QuoteCompareItem]
+    recommended_id: int | None = None

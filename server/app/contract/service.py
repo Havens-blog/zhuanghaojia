@@ -2,6 +2,7 @@
 
 import json
 
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.contract.models import Contract, ContractReview
@@ -21,11 +22,25 @@ async def create_contract(
 async def get_contract(
     db: AsyncSession, contract_id: int, user_id: int,
 ) -> Contract | None:
-    from sqlalchemy import select
     result = await db.execute(
         select(Contract).where(Contract.id == contract_id, Contract.user_id == user_id)
     )
     return result.scalar_one_or_none()
+
+
+async def list_contracts(
+    db: AsyncSession, user_id: int, limit: int = 10, offset: int = 0,
+) -> tuple[list[Contract], int]:
+    count_result = await db.execute(
+        select(func.count()).select_from(Contract).where(Contract.user_id == user_id)
+    )
+    total = count_result.scalar_one()
+    result = await db.execute(
+        select(Contract).where(Contract.user_id == user_id)
+        .order_by(Contract.created_at.desc())
+        .limit(limit).offset(offset)
+    )
+    return list(result.scalars().all()), total
 
 
 async def create_review(
@@ -54,7 +69,6 @@ async def create_review(
 async def get_review(
     db: AsyncSession, review_id: int, user_id: int,
 ) -> ContractReview | None:
-    from sqlalchemy import select
     result = await db.execute(
         select(ContractReview).where(
             ContractReview.id == review_id, ContractReview.user_id == user_id
