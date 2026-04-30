@@ -2,6 +2,7 @@
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.project.models import Project, Room
 from app.project.schemas import ProjectCreate, ProjectUpdate, RoomCreate
@@ -11,13 +12,16 @@ async def create_project(db: AsyncSession, user_id: int, data: ProjectCreate) ->
     project = Project(user_id=user_id, **data.model_dump())
     db.add(project)
     await db.commit()
-    await db.refresh(project)
-    return project
+    result = await db.execute(
+        select(Project).options(selectinload(Project.rooms)).where(Project.id == project.id)
+    )
+    return result.scalar_one()
 
 
 async def get_project(db: AsyncSession, project_id: int, user_id: int) -> Project | None:
     result = await db.execute(
-        select(Project).where(Project.id == project_id, Project.user_id == user_id)
+        select(Project).options(selectinload(Project.rooms))
+        .where(Project.id == project_id, Project.user_id == user_id)
     )
     return result.scalar_one_or_none()
 
@@ -39,7 +43,7 @@ async def list_projects(
     total = count_result.scalar_one()
 
     result = await db.execute(
-        select(Project)
+        select(Project).options(selectinload(Project.rooms))
         .where(Project.user_id == user_id)
         .order_by(Project.created_at.desc())
         .limit(limit).offset(offset)

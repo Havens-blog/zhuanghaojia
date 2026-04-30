@@ -1,18 +1,25 @@
 """Render router — AI render task management."""
 
-from fastapi import APIRouter, HTTPException
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Depends
 
 from app.auth.dependencies import CurrentUser, DBSession
 from app.render import service as render_service
 from app.render.schemas import RenderTaskCreate, RenderTaskRead, RenderTaskList
+from app.core.usage import check_render_limit
+from app.auth.models import User
 
 router = APIRouter()
 
 
 @router.post("/tasks", response_model=RenderTaskRead, status_code=201)
-async def create_render_task(data: RenderTaskCreate, user: CurrentUser, db: DBSession):
+async def create_render_task(
+    data: RenderTaskCreate,
+    user: Annotated[User, Depends(check_render_limit)],
+    db: DBSession,
+):
     task = await render_service.create_task(db, user.id, data)
-    # Dev mode: process immediately
     task = await render_service.process_task(db, task.id)
     return await render_service.get_task(db, task.id, user.id)
 

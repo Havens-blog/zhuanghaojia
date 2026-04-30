@@ -1,10 +1,14 @@
 """Quote router — upload, review, and comparison."""
 
-from fastapi import APIRouter, HTTPException, UploadFile, File
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, UploadFile, File, Depends
 
 from app.auth.dependencies import CurrentUser, DBSession
+from app.auth.models import User
 from app.quote import service as quote_service
 from app.quote.schemas import QuoteUpload, QuoteRead, QuoteReviewRead, QuoteListResponse
+from app.core.usage import check_quote_limit
 
 router = APIRouter()
 
@@ -16,7 +20,7 @@ async def upload_quote(
     raw_text: str | None = None,
     project_id: int | None = None,
     file: UploadFile | None = File(default=None),
-    user: CurrentUser = None,
+    user: Annotated[User, Depends(check_quote_limit)] = None,
     db: DBSession = None,
 ):
     file_url = None

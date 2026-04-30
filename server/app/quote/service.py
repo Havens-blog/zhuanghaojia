@@ -51,19 +51,23 @@ async def list_user_quotes(
 
 
 async def create_review(db: AsyncSession, quote_id: int, user_id: int) -> QuoteReview:
-    """Create an AI review for a quote — uses mock AI in dev mode."""
+    """Create a review for a quote using the rule engine."""
     quote = await db.get(Quote, quote_id)
-    raw_text = quote.raw_ocr_text if quote else ""
-    mock = get_mock_quote_review(raw_text)
+    from app.core.quote_rules import run_full_review
+    result = run_full_review(
+        structured_data=quote.structured_data if quote else None,
+        source_name=quote.source_name if quote else None,
+        total_amount=quote.total_amount if quote else None,
+    )
 
     review = QuoteReview(
         quote_id=quote_id,
         user_id=user_id,
-        health_score=mock["health_score"],
-        total_issues=mock["total_issues"],
-        issues_data=json.dumps(mock["issues_data"], ensure_ascii=False),
-        suggested_total=mock["suggested_total"],
-        savings_estimate=mock["savings_estimate"],
+        health_score=result["health_score"],
+        total_issues=result["total_issues"],
+        issues_data=result["issues_data"],
+        suggested_total=result["suggested_total"],
+        savings_estimate=result["savings_estimate"],
         status="done",
     )
     db.add(review)

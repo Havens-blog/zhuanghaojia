@@ -11,8 +11,19 @@ from app.config import get_settings
 UPLOAD_DIR = Path("uploads")
 
 
+def _init_sentry(settings) -> None:
+    if not settings.sentry_dsn:
+        return
+    import sentry_sdk
+    sentry_sdk.init(
+        dsn=settings.sentry_dsn,
+        traces_sample_rate=settings.sentry_traces_sample_rate,
+    )
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
+    _init_sentry(settings)
     app = FastAPI(title=settings.app_name, debug=settings.debug)
 
     app.add_middleware(

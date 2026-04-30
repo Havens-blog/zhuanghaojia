@@ -31,15 +31,18 @@ async def get_contract(
 async def create_review(
     db: AsyncSession, contract_id: int, user_id: int,
 ) -> ContractReview:
-    """Create AI contract review — uses mock in dev mode."""
-    mock = get_mock_contract_review("")
+    """Create contract review using rule engine."""
+    contract = await db.get(Contract, contract_id)
+    from app.core.contract_rules import run_full_review
+    result = run_full_review(contract.raw_ocr_text if contract else None)
+
     review = ContractReview(
         contract_id=contract_id,
         user_id=user_id,
-        safety_score=mock["safety_score"],
-        unfair_clause_count=mock["unfair_clause_count"],
-        missing_guarantee_count=mock["missing_guarantee_count"],
-        risk_items=json.dumps(mock["risk_items"], ensure_ascii=False),
+        safety_score=result["safety_score"],
+        unfair_clause_count=result["unfair_clause_count"],
+        missing_guarantee_count=result["missing_guarantee_count"],
+        risk_items=result["risk_items"],
         status="done",
     )
     db.add(review)

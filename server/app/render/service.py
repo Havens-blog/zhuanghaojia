@@ -2,12 +2,13 @@
 
 import json
 
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.render.models import RenderTask
 from app.render.schemas import RenderTaskCreate
 from app.core.mock_ai import get_mock_render_result
+from app.core.budget import estimate_budget
 
 
 async def create_task(
@@ -31,7 +32,7 @@ async def create_task(
 
 
 async def process_task(db: AsyncSession, task_id: int) -> RenderTask:
-    """Simulate AI processing — immediately completes in dev mode."""
+    """Process render task — generates mock images + real budget estimate."""
     task = await db.get(RenderTask, task_id)
     if not task:
         return None
@@ -41,10 +42,12 @@ async def process_task(db: AsyncSession, task_id: int) -> RenderTask:
     await db.commit()
 
     mock = get_mock_render_result(task.room_type, task.style)
+    budget = estimate_budget(task.style, area=20)
+
     task.status = "done"
     task.progress = 100
     task.result_image_urls = json.dumps(mock["plans"], ensure_ascii=False)
-    task.budget_estimate = json.dumps(mock["budget_estimate"], ensure_ascii=False)
+    task.budget_estimate = json.dumps(budget, ensure_ascii=False)
 
     await db.commit()
     await db.refresh(task)
